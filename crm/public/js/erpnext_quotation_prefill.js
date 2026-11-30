@@ -13,6 +13,11 @@ frappe.ui.form.on('Quotation', {
 	onload(frm) {
 		const crm_deal = frm.doc.crm_deal || frappe.route_options?.crm_deal
 		if (!crm_deal) return
+		// Frappe 13 port: values pre-filled from the URL do not fire field triggers,
+		// so fetch the customer's details (name, currency, price list, taxes) here.
+		if (frm.is_new() && frm.doc.party_name && !frm.doc.customer_name) {
+			frm.script_manager.trigger('party_name')
+		}
 		if ((frm.doc.items || []).some((i) => i.item_code)) return
 
 		frappe.call({

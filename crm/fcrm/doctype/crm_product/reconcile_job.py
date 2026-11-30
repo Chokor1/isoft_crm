@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from frappe import _
 
@@ -13,8 +15,6 @@ def enqueue_reconciliation():
 		"crm.fcrm.doctype.crm_product.reconcile_job.run_reconciliation",
 		queue="long",
 		timeout=1200,
-		job_id="crm_product_item_reconciliation",
-		deduplicate=True,
 	)
 
 

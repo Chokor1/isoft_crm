@@ -135,7 +135,7 @@
   },
   {
    "fieldname": "contacts_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Contacts"
   },
   {
@@ -169,12 +169,12 @@
   },
   {
    "fieldname": "organization_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Organization"
   },
   {
    "fieldname": "sla_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "SLA",
    "read_only": 1
   },
@@ -267,7 +267,7 @@
   },
   {
    "fieldname": "log_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Log",
    "read_only": 1
   },
@@ -288,7 +288,7 @@
   },
   {
    "fieldname": "lead_details_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Lead Details"
   },
   {
@@ -360,7 +360,7 @@
   },
   {
    "fieldname": "products_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Products"
   },
   {
@@ -420,7 +420,7 @@
   },
   {
    "default": "1",
-   "description": "The rate used to convert the deal\u2019s currency to your crm's base currency (set in CRM Settings). It is set once when the currency is first added and doesn't change automatically.",
+   "description": "The rate used to convert the deal’s currency to your crm's base currency (set in CRM Settings). It is set once when the currency is first added and doesn't change automatically.",
    "fieldname": "exchange_rate",
    "fieldtype": "Float",
    "label": "Exchange Rate"
@@ -473,7 +473,7 @@
   },
   {
    "fieldname": "lost_details_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Lost Details"
   },
   {

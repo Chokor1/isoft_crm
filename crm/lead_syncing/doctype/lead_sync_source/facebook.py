@@ -1,4 +1,9 @@
-from zoneinfo import ZoneInfo
+from __future__ import annotations
+
+try:
+	from zoneinfo import ZoneInfo
+except ImportError:  # Python 3.8
+	from backports.zoneinfo import ZoneInfo
 
 import frappe
 from frappe.exceptions import ValidationError

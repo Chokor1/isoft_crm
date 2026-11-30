@@ -44,7 +44,7 @@
   },
   {
    "fieldname": "mapped_to_crm_field",
-   "fieldtype": "Autocomplete",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Mapped to CRM Field"
   }

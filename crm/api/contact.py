@@ -1,9 +1,17 @@
+from __future__ import annotations
+
 import frappe
 from frappe import _
 
 
 def validate(doc, method):
+	set_full_name(doc)
 	update_deals_email_mobile_no(doc)
+
+
+def set_full_name(doc):
+	"""Frappe 13 port: Contact has no ``full_name`` before Frappe 14; it is a custom field here."""
+	doc.full_name = " ".join(filter(None, [doc.first_name, doc.get("middle_name"), doc.last_name]))
 
 
 def update_deals_email_mobile_no(doc):

@@ -44,12 +44,12 @@
   },
   {
    "fieldname": "defaults_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Settings"
   },
   {
    "fieldname": "branding_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Branding"
   },
   {
@@ -60,7 +60,7 @@
   },
   {
    "fieldname": "dropdown_items_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Dropdown items"
   },
   {
@@ -97,7 +97,7 @@
   },
   {
    "fieldname": "currency_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Currency"
   },
   {
@@ -139,14 +139,14 @@
   },
   {
    "default": "0",
-   "description": "Automatically sets Communication Status to \u201cReplied\u201d for the lead or deal when a response is received. Applies only when SLA is enabled",
+   "description": "Automatically sets Communication Status to “Replied” for the lead or deal when a response is received. Applies only when SLA is enabled",
    "fieldname": "auto_mark_replied_on_response",
    "fieldtype": "Check",
    "label": "Mark lead/deal as replied on response"
   },
   {
    "default": "0",
-   "description": "Automatically sets Communication Status to \u201cOpen\u201d for the lead or deal when a new communication is created. Applies only when SLA is enabled",
+   "description": "Automatically sets Communication Status to “Open” for the lead or deal when a new communication is created. Applies only when SLA is enabled",
    "fieldname": "auto_reopen_on_new_communication",
    "fieldtype": "Check",
    "label": "Reopen lead/deal on new communication"

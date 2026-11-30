@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from frappe.utils.nestedset import rebuild_tree
 
@@ -16,8 +18,9 @@ def execute():
 		.select(territory.parent_crm_territory)
 		.where(territory.parent_crm_territory.isnotnull() & (territory.parent_crm_territory != ""))
 		.distinct()
-		.run(pluck=True)
+		.run()
 	)
+	parents_with_children = [row[0] for row in parents_with_children]
 
 	if parents_with_children:
 		frappe.qb.update(territory).set(territory.is_group, 1).where(

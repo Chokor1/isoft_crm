@@ -10,6 +10,8 @@
 They are created disabled by default: two of them send real email to the record's own
 address, so turning them on is a deliberate act.
 """
+from __future__ import annotations
+
 
 import frappe
 

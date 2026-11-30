@@ -8,6 +8,8 @@ into the relevant Side Panel / Data Fields / Quick Entry layouts. Idempotent: a
 field already present anywhere in the layout (or absent from the doctype) is left
 untouched.
 """
+from __future__ import annotations
+
 
 import json
 

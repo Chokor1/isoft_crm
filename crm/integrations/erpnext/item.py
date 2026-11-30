@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 from crm.fcrm.doctype.crm_product.sync_utils import payload_differs
@@ -23,7 +25,14 @@ def get_item_price_rate(item_code: str, uom: str | None = None):
 	price_list = frappe.db.get_single_value("Selling Settings", "selling_price_list")
 	if not price_list:
 		return None
-	pctx = frappe._dict({"price_list": price_list, "uom": uom, "transaction_date": frappe.utils.nowdate()})
+	pctx = frappe._dict(
+		{
+			"price_list": price_list,
+			"uom": uom,
+			"transaction_date": frappe.utils.nowdate(),
+			"batch_no": None,  # ERPNext 13's get_item_price always reads it
+		}
+	)
 	rows = get_item_price(pctx, item_code)
 	if not rows:
 		return None

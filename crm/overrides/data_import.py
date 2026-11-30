@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from frappe.core.doctype.data_import.data_import import DataImport
 
 

@@ -208,7 +208,7 @@
   },
   {
    "fieldname": "organization_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Others",
    "read_only": 1
   },
@@ -241,17 +241,17 @@
   },
   {
    "fieldname": "person_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Person"
   },
   {
    "fieldname": "details",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Details"
   },
   {
    "fieldname": "sla_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "SLA",
    "read_only": 1
   },
@@ -320,7 +320,7 @@
   },
   {
    "fieldname": "log_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Log",
    "read_only": 1
   },
@@ -332,7 +332,7 @@
   },
   {
    "fieldname": "products_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Products"
   },
   {
@@ -366,7 +366,7 @@
   },
   {
    "fieldname": "syncing_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Syncing"
   },
   {
@@ -421,7 +421,7 @@
   },
   {
    "fieldname": "lost_details_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Lost Details"
   },
   {

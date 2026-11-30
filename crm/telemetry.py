@@ -1,4 +1,6 @@
 """Daily snapshot of which features a site has configured and how much it uses them."""
+from __future__ import annotations
+
 
 import frappe
 from frappe.utils import add_days, nowdate

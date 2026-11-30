@@ -1,4 +1,6 @@
 # import frappe
+from __future__ import annotations
+
 from frappe.contacts.doctype.contact.contact import Contact
 
 

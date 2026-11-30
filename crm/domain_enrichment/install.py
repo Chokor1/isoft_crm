@@ -11,6 +11,8 @@ Everything here is idempotent (skip-if-exists) and wired into both ``after_insta
 and ``after_migrate`` so a fresh install and every migrate land the defaults
 without clobbering admin edits.
 """
+from __future__ import annotations
+
 
 import frappe
 

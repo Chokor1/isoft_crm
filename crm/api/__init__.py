@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from bs4 import BeautifulSoup
 from frappe import _
@@ -60,7 +62,7 @@ def get_unsubscribed_emails(emails: list[str], doctype: str, name: str) -> list[
 		return []
 
 	EmailUnsubscribe = frappe.qb.DocType("Email Unsubscribe")
-	return (
+	rows = (
 		frappe.qb.from_(EmailUnsubscribe)
 		.select(EmailUnsubscribe.email)
 		.distinct()
@@ -69,8 +71,9 @@ def get_unsubscribed_emails(emails: list[str], doctype: str, name: str) -> list[
 			(EmailUnsubscribe.global_unsubscribe == 1)
 			| ((EmailUnsubscribe.reference_doctype == doctype) & (EmailUnsubscribe.reference_name == name))
 		)
-		.run(pluck=True)
+		.run()
 	)
+	return [row[0] for row in rows]
 
 
 def check_app_permission():
@@ -79,7 +82,7 @@ def check_app_permission():
 
 	allowed_modules = []
 
-	if is_frappe_version("15"):
+	if is_frappe_version("16", below=True):
 		allowed_modules = frappe.config.get_modules_from_all_apps_for_user()
 	elif is_frappe_version("16", above=True):
 		from frappe.utils.modules import get_modules_from_all_apps_for_user

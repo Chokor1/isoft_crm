@@ -7,3 +7,5 @@ Config-driven, Frappe-idiomatic feature that enriches CRM Lead/Deal/Organization
 records from their website domain. Configuration (rules, field mappings, crawl
 limits, sources) lives in desk doctypes; this package is the rule-agnostic engine.
 """
+from __future__ import annotations
+

@@ -2,3 +2,5 @@
 # For license information, please see license.txt
 
 """Tests for the domain enrichment engine (added in Phase 7)."""
+from __future__ import annotations
+

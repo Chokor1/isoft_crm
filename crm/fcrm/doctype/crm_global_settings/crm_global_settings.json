@@ -39,8 +39,9 @@
   },
   {
    "fieldname": "json",
-   "fieldtype": "JSON",
-   "label": "JSON"
+   "fieldtype": "Code",
+   "label": "JSON",
+   "options": "JSON"
   }
  ],
  "grid_page_length": 50,

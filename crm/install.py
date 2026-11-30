@@ -1,5 +1,7 @@
 # Copyright (c) 2022, Frappe Technologies Pvt. Ltd. and Contributors
 # MIT License. See license.txt
+from __future__ import annotations
+
 import json
 
 import click
@@ -23,6 +25,7 @@ def after_install(force=False):
 	add_property_setter()
 	add_email_template_custom_fields()
 	add_email_account_custom_field()
+	add_frappe13_custom_fields()
 	add_web_form_custom_fields()
 	add_default_industries()
 	add_default_lead_sources()
@@ -306,6 +309,35 @@ def add_email_template_custom_fields():
 	click.secho("* Installing Custom Fields in Email Template")
 	create_custom_fields({"Email Template": fields})
 	frappe.clear_cache(doctype="Email Template")
+
+
+def add_frappe13_custom_fields():
+	"""Frappe 13 port: fields the CRM relies on that only exist in newer Frappe versions."""
+	if frappe.get_meta("Contact").has_field("full_name"):
+		return
+	click.secho("* Installing Custom Fields in Contact")
+	create_custom_fields(
+		{
+			"Contact": [
+				{
+					"fieldname": "full_name",
+					"fieldtype": "Data",
+					"label": "Full Name",
+					"read_only": 1,
+					"hidden": 1,
+					"insert_after": "last_name",
+				}
+			]
+		}
+	)
+	frappe.clear_cache(doctype="Contact")
+	frappe.db.sql(
+		"""update `tabContact` set full_name = trim(concat_ws(' ',
+			nullif(trim(ifnull(first_name, '')), ''),
+			nullif(trim(ifnull(middle_name, '')), ''),
+			nullif(trim(ifnull(last_name, '')), '')))
+		where ifnull(full_name, '') = ''"""
+	)
 
 
 def add_email_account_custom_field():

@@ -10,6 +10,8 @@ doctype; this module only:
   3. re-applies CRM-specific enrichment (source, organization, primary contact)
      on submission, which the framework's generic insert does not do.
 """
+from __future__ import annotations
+
 
 import json
 

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from frappe.core.doctype.communication.email import make
 from frappe.tests.utils import FrappeTestCase

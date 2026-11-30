@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 from crm.integrations.erpnext.mirror_sync import MIRROR_FLAG, MirrorSync

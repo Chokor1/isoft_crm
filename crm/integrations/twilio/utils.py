@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from frappe.utils import get_url
 
 

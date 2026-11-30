@@ -50,7 +50,6 @@
         onClick: submitEmail,
         disabled: emailEmpty,
       }"
-      :scheduleSend="scheduleEmail"
       :discardButtonProps="{
         onClick: async () => {
           await deleteAttachedFiles()
@@ -348,6 +347,8 @@ async function submitEmail() {
     capture('email_sent', { doctype: props.doctype })
 }
 
+// Frappe 13 port: scheduled sending needs Frappe 15, so the editor is no longer
+// given this handler and the "send later" menu stays hidden.
 function scheduleEmail(sendAfter, label, confirmed) {
   if (emailBlocked.value) return
   if (confirmed) return confirmSchedule(sendAfter, label)

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from frappe import _
 
@@ -72,12 +74,12 @@ def get_users(include_all: bool = False):
 	if not include_all:
 		user_filters["name"] = ["in", list(crm_user_names)]
 
-	users = frappe.qb.get_query(
+	users = frappe.get_all(
 		"User",
 		fields=USER_FIELDS,
 		order_by="full_name asc",
 		filters=user_filters,
-	).run(as_dict=1)
+	)
 
 	if not users:
 		return [], []
@@ -163,11 +165,10 @@ def get_user_info(users: str | list):
 def get_organizations():
 	get_session_role_flags()
 
-	organizations = frappe.qb.get_query(
+	organizations = frappe.get_all(
 		"CRM Organization",
 		fields=["*"],
 		order_by="name asc",
-		distinct=True,
-	).run(as_dict=1)
+	)
 
 	return organizations

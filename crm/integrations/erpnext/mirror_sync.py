@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 from crm.integrations.erpnext.utils import ALLOWED_DOCTYPES, find_target_for, should_sync

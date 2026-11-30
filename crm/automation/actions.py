@@ -6,6 +6,8 @@
 Registered through the `automation_actions` hook. Each one delegates to CRM domain logic -
 the engine only supplies the resolved target document and the step's params.
 """
+from __future__ import annotations
+
 
 from typing import ClassVar
 
@@ -47,7 +49,7 @@ def as_list(value) -> list:
 	if isinstance(value, str):
 		parsed = frappe.parse_json(value) if value.strip().startswith("[") else value
 		return list(parsed) if isinstance(parsed, list) else [parsed]
-	return list(value) if isinstance(value, list | tuple) else [value]
+	return list(value) if isinstance(value, (list, tuple)) else [value]
 
 
 def parse_overrides(overrides) -> dict:

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from frappe import _
 
@@ -18,14 +20,14 @@ def validate(doc, method):
 
 
 def after_insert(doc, method):
-	if doc.reference_type in ["CRM Lead", "CRM Deal"] and doc.reference_name and doc.allocated_to:
+	if doc.reference_type in ["CRM Lead", "CRM Deal"] and doc.reference_name and doc.owner:
 		fieldname = "lead_owner" if doc.reference_type == "CRM Lead" else "deal_owner"
 		# Mirror assign_to: the latest assignment owns the record, overriding any prior owner.
 		frappe.db.set_value(
-			doc.reference_type, doc.reference_name, fieldname, doc.allocated_to, update_modified=False
+			doc.reference_type, doc.reference_name, fieldname, doc.owner, update_modified=False
 		)
 
-	if doc.reference_type in ["CRM Lead", "CRM Deal", "CRM Task"] and doc.reference_name and doc.allocated_to:
+	if doc.reference_type in ["CRM Lead", "CRM Deal", "CRM Task"] and doc.reference_name and doc.owner:
 		notify_assigned_user(doc)
 
 
@@ -35,7 +37,7 @@ def on_update(doc, method):
 		and doc.status == "Cancelled"
 		and doc.reference_type in ["CRM Lead", "CRM Deal", "CRM Task"]
 		and doc.reference_name
-		and doc.allocated_to
+		and doc.owner
 	):
 		notify_assigned_user(doc, is_cancelled=True)
 		clear_owner_on_unassign(doc)
@@ -69,7 +71,7 @@ def notify_assigned_user(doc, is_cancelled=False):
 	notify_user(
 		{
 			"owner": frappe.session.user,
-			"assigned_to": doc.allocated_to,
+			"assigned_to": doc.owner,
 			"notification_type": "Assignment",
 			"message": message,
 			"notification_text": notification_text,

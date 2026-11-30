@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 from crm.demo.users import DEMO_USERS

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 # CRM doctype -> frontend list route. Records live at /crm/<route>/<name>.
@@ -15,6 +17,8 @@ def before_insert(doc, method=None):
 	access restricted, so build a CRM frontend link for CRM documents.
 	See https://github.com/frappe/crm/issues/705.
 	"""
+	if not doc.meta.has_field("link"):
+		return  # Frappe 13 port: Notification Log has no `link` field before Frappe 15
 	if doc.link:
 		return
 

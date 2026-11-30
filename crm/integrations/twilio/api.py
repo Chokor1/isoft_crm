@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 
 import frappe
@@ -210,7 +212,10 @@ def update_call_status_info(**kwargs):
 
 def get_datetime_from_timestamp(timestamp):
 	from datetime import datetime
-	from zoneinfo import ZoneInfo
+	try:
+		from zoneinfo import ZoneInfo
+	except ImportError:  # Python 3.8
+		from backports.zoneinfo import ZoneInfo
 
 	if not timestamp:
 		return None

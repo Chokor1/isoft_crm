@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 from frappe import _
 from frappe.model.rename_doc import rename_doc
@@ -11,7 +13,11 @@ def should_sync() -> bool:
 	if "erpnext" not in frappe.get_installed_apps():
 		return False
 	settings = frappe.get_cached_doc("ERPNext CRM Settings")
-	return bool(settings.enabled) and not settings.is_erpnext_in_different_site
+	# Frappe 13 port: the Item <-> CRM Product mirror (and the permission/share
+	# mirroring that goes with it) only runs when "Sync Products" is ticked, so
+	# enabling the integration for customers and quotations alone never touches
+	# the ERP item catalogue.
+	return bool(settings.enabled) and not settings.is_erpnext_in_different_site and bool(settings.sync_products)
 
 
 def should_push_to_erpnext() -> bool:

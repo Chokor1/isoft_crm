@@ -7,6 +7,8 @@ Both write with `db_set` under a row lock: two workers scoring the same Lead ser
 instead of writing from the same stale value, and neither is blocked by unrelated mandatory
 fields the way a full document save would be.
 """
+from __future__ import annotations
+
 
 import frappe
 from frappe import _

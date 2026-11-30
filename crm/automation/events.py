@@ -10,6 +10,8 @@ Correlation: a message event is emitted once per candidate key (thread first, th
 Lead/Deal it belongs to) so both thread-level and record-level waits can match. Emitting
 more than once is safe for flows: the outbox deduplicates a pending row per document.
 """
+from __future__ import annotations
+
 
 import frappe
 from frappe.utils import add_to_date, get_datetime, now

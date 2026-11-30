@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
+from __future__ import annotations
+
 import re
 
 import frappe
@@ -23,7 +25,7 @@ def find_duplicate(rule_type, target, exclude=None):
 	)
 	if exclude:
 		query = query.where(Rule.name != exclude)
-	return query.limit(1).run(pluck=True)
+	return [row[0] for row in query.limit(1).run()]
 
 
 class CRMEnrichmentRule(Document):

@@ -1,4 +1,6 @@
 # import frappe
+from __future__ import annotations
+
 from frappe.email.doctype.email_template.email_template import EmailTemplate
 
 

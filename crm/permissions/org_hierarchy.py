@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
+from __future__ import annotations
+
 import frappe
 from frappe.utils.caching import request_cache
 
@@ -45,7 +47,7 @@ def _permission_query_conditions(user: str | None, doctype: str):
 			.where(
 				(Todo.reference_type == doctype)
 				& (Todo.status != "Cancelled")
-				& ((Todo.allocated_to == user) | (Todo.allocated_to.isin(_team_mem_query(user))))
+				& ((Todo.owner == user) | (Todo.owner.isin(_team_mem_query(user))))
 			)
 		)
 		return q1 | q2
@@ -55,7 +57,7 @@ def _permission_query_conditions(user: str | None, doctype: str):
 	q2 = DT.name.isin(
 		frappe.qb.from_(Todo)
 		.select(Todo.reference_name)
-		.where((Todo.reference_type == doctype) & (Todo.status != "Cancelled") & (Todo.allocated_to == user))
+		.where((Todo.reference_type == doctype) & (Todo.status != "Cancelled") & (Todo.owner == user))
 	)
 	return q1 | q2
 

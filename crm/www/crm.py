@@ -1,6 +1,8 @@
 # Copyright (c) 2022, Frappe Technologies Pvt. Ltd. and Contributors
 # GNU GPLv3 License. See license.txt
 
+from __future__ import annotations
+
 import frappe
 from frappe import _, get_installed_apps
 from frappe.integrations.frappe_providers.frappecloud_billing import is_fc_site
@@ -15,6 +17,14 @@ no_cache = 1
 
 def get_context():
 	from crm.api import check_app_permission
+
+	if frappe.session.user == "Guest":
+		# Frappe 13 port: send visitors to the login page and bring them back afterwards
+		from urllib.parse import quote
+
+		path = frappe.request.full_path.rstrip("?") if frappe.request else "/crm"
+		frappe.local.flags.redirect_location = "/login?redirect-to=" + quote(path)
+		raise frappe.Redirect
 
 	if not check_app_permission():
 		frappe.throw(_("You do not have permission to access Frappe CRM"), frappe.PermissionError)

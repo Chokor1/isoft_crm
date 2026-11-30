@@ -1,6 +1,8 @@
 # Copyright (c) 2024, Frappe Technologies and contributors
 # This file is used to handle live demo site (https://frappecrm-demo.frappe.cloud) related API calls and hooks
 
+from __future__ import annotations
+
 import frappe
 from frappe import _
 from frappe.auth import LoginManager

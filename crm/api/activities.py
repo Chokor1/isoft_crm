@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 
 import frappe
@@ -27,7 +29,7 @@ def get_deal_activities(name: str):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 	get_docinfo("", "CRM Deal", name)
-	docinfo = frappe.response["docinfo"]
+	docinfo = frappe._dict(frappe.response["docinfo"])  # plain dict in Frappe 13
 	deal_fields = get_readable_fields("CRM Deal")
 	avoid_fields = [
 		"lead",
@@ -196,7 +198,7 @@ def get_lead_activities(name: str):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 	get_docinfo("", "CRM Lead", name)
-	docinfo = frappe.response["docinfo"]
+	docinfo = frappe._dict(frappe.response["docinfo"])  # plain dict in Frappe 13
 	lead_fields = get_readable_fields("CRM Lead")
 	avoid_fields = [
 		"converted",
@@ -353,14 +355,13 @@ def get_readable_fields(doctype: str):
 
 
 def get_attachments(doctype: str, name: str):
-	return (
+	files = (
 		frappe.db.get_all(
 			"File",
 			filters={"attached_to_doctype": doctype, "attached_to_name": name},
 			fields=[
 				"name",
 				"file_name",
-				"file_type",
 				"file_url",
 				"file_size",
 				"is_private",
@@ -371,12 +372,19 @@ def get_attachments(doctype: str, name: str):
 		)
 		or []
 	)
+	# Frappe 13 port: File has no `file_type` column before Frappe 14
+	for file in files:
+		source = file.file_name or file.file_url or ""
+		file.file_type = source.rsplit(".", 1)[-1].upper() if "." in source else ""
+	return files
 
 
 def get_send_after(communication) -> str | None:
 	# docinfo doesn't fetch send_after, and only a still-scheduled email needs it
 	if communication.delivery_status != "Scheduled":
 		return None
+	if not frappe.get_meta("Communication").has_field("send_after"):
+		return None  # scheduled sending does not exist in Frappe 13
 	return frappe.db.get_value("Communication", communication.name, "send_after")
 
 

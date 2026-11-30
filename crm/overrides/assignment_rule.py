@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from frappe.automation.doctype.assignment_rule.assignment_rule import AssignmentRule
 
 from crm.api.availability import get_user_categories

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 from crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings import get_crm_form_script

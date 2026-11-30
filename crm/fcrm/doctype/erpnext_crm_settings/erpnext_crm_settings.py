@@ -1,6 +1,8 @@
 # Copyright (c) 2024, Frappe and contributors
 # For license information, please see license.txt
 
+from __future__ import annotations
+
 import json
 from urllib.parse import urlencode
 
@@ -76,6 +78,10 @@ class ERPNextCRMSettings(Document):
 				frappe.throw(_("ERPNext is not installed in the current site"))
 
 	def add_quotation_to_option(self):
+		# Frappe 13 port: ERPNext 13 cannot quote to a "CRM Deal" party, quotations
+		# are always made out to the deal's Customer (see get_quotation_url).
+		if not hasattr(frappe, "qb") or int(frappe.__version__.split(".")[0]) < 15:
+			return
 		if not self.is_erpnext_in_different_site:
 			if not frappe.db.exists("Property Setter", {"name": "Quotation-quotation_to-link_filters"}):
 				make_property_setter(
@@ -144,7 +150,7 @@ class ERPNextCRMSettings(Document):
 					"fieldtype": "Data",
 					"label": "Frappe CRM Deal",
 					"read_only": 1,
-					"insert_after": "prospect_name",
+					"insert_after": "customer_name",
 				}
 			]
 		_create_custom_fields(custom_fields, ignore_validate=True)
@@ -174,6 +180,11 @@ class ERPNextCRMSettings(Document):
 		if not frappe.db.exists("DocType", "Item"):
 			return
 		from frappe.permissions import add_permission, update_permission_property
+
+		# Frappe 13 port: do not widen Item permissions for sales roles on a shared
+		# ERP site; Item access stays as configured in the ERP.
+		if int(frappe.__version__.split(".")[0]) < 15:
+			return
 
 		for role in ("Sales User", "Sales Manager"):
 			if frappe.db.exists("Custom DocPerm", {"parent": "Item", "role": role, "permlevel": 0}):
@@ -472,12 +483,16 @@ def get_quotation_url(crm_deal: str, organization: str | None = None):
 	address_name = address.get("name") if address else None
 
 	if not erpnext_crm_settings.is_erpnext_in_different_site:
-		customer = get_local_customer(crm_deal)
+		# Frappe 13 port: ERPNext 13 only quotes to a Customer or Lead, so the
+		# Customer is created from the deal first when it does not exist yet.
+		customer = get_local_customer(crm_deal) or check_customer_for_deal(crm_deal)
+		if not customer:
+			frappe.throw(_("Could not find or create the ERPNext Customer for this deal"))
 		base_url = f"{get_url_to_list('Quotation')}/new"
 		params = {
-			"quotation_to": "Customer" if customer else "CRM Deal",
+			"quotation_to": "Customer",
 			"crm_deal": crm_deal,
-			"party_name": customer or crm_deal,
+			"party_name": customer,
 			"company": erpnext_crm_settings.erpnext_company,
 			"contact_person": contact,
 			"customer_address": address_name,
@@ -497,6 +512,14 @@ def get_quotation_url(crm_deal: str, organization: str | None = None):
 
 	# Filter out None values and build query string
 	query_string = urlencode({key: value for key, value in params.items() if value is not None})
+
+	if not erpnext_crm_settings.is_erpnext_in_different_site and int(frappe.__version__.split(".")[0]) < 14:
+		# Frappe 13 port: the v13 desk router reads new-document values from the
+		# URL path only (it ignores the real query string), so the "?" and the
+		# values are percent-encoded into the last path segment.
+		from urllib.parse import quote
+
+		return base_url + quote(f"?{query_string}", safe="")
 
 	return f"{base_url}?{query_string}"
 
@@ -703,10 +726,13 @@ def create_customer_from_deal(doc, erpnext_crm_settings):
 
 	try:
 		if not erpnext_crm_settings.is_erpnext_in_different_site:
+			if not _is_erpnext_installed():
+				frappe.throw(_("ERPNext is not installed in the current site"))
 			try:
 				from erpnext.crm.frappe_crm_api import create_customer
 			except ImportError:
-				frappe.throw(_("ERPNext is not installed in the current site"))
+				# Frappe 13 port: ERPNext 13 has no frappe_crm_api module
+				from crm.integrations.erpnext.frappe13_customer import create_customer
 
 			if doc.territory and not frappe.db.exists("Territory", doc.territory):
 				customer_data["territory"] = ""

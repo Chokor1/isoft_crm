@@ -1,6 +1,8 @@
 # Copyright (c) 2024, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
+from __future__ import annotations
+
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
 

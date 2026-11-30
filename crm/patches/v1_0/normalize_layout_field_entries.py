@@ -4,6 +4,8 @@ The Deal Quick Entry layout seeded in June 2024 mixed fieldnames with dicts like
 ``{"label": ..., "name": ..., "type": ...}``, and later patches carried them over.
 Code reading layouts expects strings and raises TypeError on these dicts.
 """
+from __future__ import annotations
+
 
 import json
 

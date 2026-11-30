@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 from crm.install import add_default_availability_statuses

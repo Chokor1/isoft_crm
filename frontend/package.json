@@ -16,7 +16,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@framework/ui": "link:../../frappe/ui",
+    "@framework/ui": "link:./framework-ui",
     "@frappe/cloud-sdk": "0.5.0",
     "@headlessui/vue": "^1.7.23",
     "@tiptap/core": "^3.26.0",
@@ -40,7 +40,7 @@
     "lodash": "^4.18.1",
     "mime": "^4.0.1",
     "pinia": "^2.0.33",
-    "socket.io-client": "^4.7.2",
+    "socket.io-client": "2.4.0",
     "sortablejs": "^1.15.0",
     "vite": "^8.2.0",
     "vite-plugin-pwa": "^1.3.0",

@@ -2,7 +2,6 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import path from 'path'
-import { VitePWA } from 'vite-plugin-pwa'
 import frappeui from 'frappe-ui/vite'
 
 // https://vitejs.dev/config/
@@ -11,49 +10,8 @@ export default defineConfig(() => {
     plugins: [
       vue(),
       vueJsx(),
-      VitePWA({
-        registerType: 'autoUpdate',
-        workbox: {
-          maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        },
-        devOptions: {
-          enabled: true,
-        },
-        manifest: {
-          display: 'standalone',
-          name: 'Frappe CRM',
-          short_name: 'Frappe CRM',
-          start_url: '/crm',
-          description:
-            'Modern & 100% Open-source CRM tool to supercharge your sales operations',
-          icons: [
-            {
-              src: '/assets/crm/manifest/manifest-icon-192.maskable.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/assets/crm/manifest/manifest-icon-192.maskable.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'maskable',
-            },
-            {
-              src: '/assets/crm/manifest/manifest-icon-512.maskable.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/assets/crm/manifest/manifest-icon-512.maskable.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
-            },
-          ],
-        },
-      }),
+      // Frappe 13 port: the PWA/service-worker step is disabled. Its bundler needs
+      // glibc 2.32+, which Ubuntu 20.04 does not have, and offline mode is not needed.
     ],
     resolve: {
       alias: {
@@ -62,10 +20,9 @@ export default defineConfig(() => {
         // `@framework/ui/components/Notifications` resolve. Importing subpaths avoids the
         // barrel, which `export *`s components (Grid/Phone/FormLayout) that need a newer
         // frappe-ui (`frappe-ui/internals`) than this app pins.
-        '@framework/ui': path.resolve(
-          import.meta.dirname,
-          '../../frappe/ui/src',
-        ),
+        // Frappe 13 port: Frappe 13 has no `apps/frappe/ui`, so the package is
+        // vendored from Frappe 15 into frontend/framework-ui.
+        '@framework/ui': path.resolve(import.meta.dirname, 'framework-ui/src'),
       },
       // ensure the linked framework package reuses the host app's single copy of each peer.
       // `dompurify` is an implicit dep of @framework/ui's sanitize util (not declared in its

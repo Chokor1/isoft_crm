@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
+from __future__ import annotations
+
 from frappe.tests.utils import FrappeTestCase
 
 from crm.api.activities import group_note_activities, ungroup_note_activities

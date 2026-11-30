@@ -31,7 +31,7 @@
  "fields": [
   {
    "fieldname": "general_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "General"
   },
   {
@@ -55,7 +55,7 @@
   },
   {
    "fieldname": "crawl_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "Crawl"
   },
   {
@@ -135,7 +135,7 @@
   },
   {
    "fieldname": "ssrf_guard_tab",
-   "fieldtype": "Tab Break",
+   "fieldtype": "Section Break",
    "label": "SSRF Guard"
   },
   {

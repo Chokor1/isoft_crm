@@ -140,8 +140,6 @@ def enqueue_enrichment(
 		"crm.domain_enrichment.tasks.run_enrichment",
 		queue="long",
 		timeout=timeout,
-		job_id=job_id,
-		deduplicate=True,
 		enqueue_after_commit=True,
 		reference_doctype=reference_doctype,
 		reference_name=reference_name,

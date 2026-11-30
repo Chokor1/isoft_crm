@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
+from __future__ import annotations
+
 import frappe
 from frappe.utils.nestedset import NestedSet, update_nsm
 
@@ -28,7 +30,7 @@ class CRMSalesHierarchy(NestedSet):
 
 	def on_update(self):
 		update_nsm(self)
-		frappe.cache.delete_value("crm_sales_hierarchy_subtree")
+		frappe.cache().delete_value("crm_sales_hierarchy_subtree")
 
 	def validate(self):
 		if self.user:
@@ -48,7 +50,7 @@ class CRMSalesHierarchy(NestedSet):
 			frappe.db.set_value("CRM Sales Hierarchy", self.reports_to, "is_group", 1)
 
 	def on_trash(self):
-		frappe.cache.delete_value("crm_sales_hierarchy_subtree")
+		frappe.cache().delete_value("crm_sales_hierarchy_subtree")
 
 
 def on_doctype_update():

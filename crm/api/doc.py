@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 
 import frappe
@@ -271,7 +273,7 @@ def apply_comments_filter(doctype, filters):
 	first ~100 characters of each comment, so `like` on it misses later text.
 	"""
 	value = filters.get("_comments")
-	if not isinstance(value, list | tuple) or len(value) != 2:
+	if not isinstance(value, (list, tuple)) or len(value) != 2:
 		return
 
 	operator, text = str(value[0]).lower(), value[1]
@@ -673,13 +675,13 @@ def get_assigned_users(doctype: str, name: str | int, default_assigned_to: str |
 def get_assignees(doctype, name, default_assigned_to=None):
 	assigned_users = frappe.get_all(
 		"ToDo",
-		fields=["allocated_to"],
+		fields=["owner"],
 		filters={
 			"reference_type": doctype,
 			"reference_name": name,
 			"status": ("not in", ("Closed", "Cancelled")),
 		},
-		pluck="allocated_to",
+		pluck="owner",
 	)
 
 	users = list(set(assigned_users))

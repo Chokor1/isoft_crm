@@ -9,6 +9,8 @@ plus a few renames, which say nothing but "call this one `deals`, not `crm_deal_
 Renamed entries are still resolved by the schema provider, so they can't drift from the
 fields behind them.
 """
+from __future__ import annotations
+
 
 import frappe
 

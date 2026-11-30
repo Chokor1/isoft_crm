@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 
 app_name = "crm"
@@ -100,6 +102,13 @@ website_route_rules = [
 
 # Installation
 # ------------
+
+# Frappe 13 port: request adapter + stand-ins for core endpoints missing in v13
+before_request = ["crm.frappe13_api.before_request"]
+
+from crm.frappe13_api import METHOD_OVERRIDES as _FRAPPE13_METHOD_OVERRIDES
+
+override_whitelisted_methods = dict(_FRAPPE13_METHOD_OVERRIDES)
 
 before_install = "crm.install.before_install"
 after_install = [
@@ -433,6 +442,7 @@ after_migrate = [
 	"crm.api.whatsapp.add_roles",
 	"crm.install.add_default_scripts",
 	"crm.install.add_web_form_custom_fields",
+	"crm.install.add_frappe13_custom_fields",
 	"crm.domain_enrichment.install.seed_default_rules_and_mappings",
 ]
 

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import functools
 import re
 
@@ -130,6 +132,7 @@ def sales_user_only(fn: callable) -> callable:
 
 	@functools.wraps(fn)
 	def wrapper(*args, **kwargs):
+		kwargs.pop("cmd", None)  # Frappe 13 passes the method name along
 		if not is_sales_user():
 			frappe.throw(
 				msg=_("You are not permitted to access this resource."),

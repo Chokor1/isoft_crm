@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import frappe
 import requests
 from frappe import _
