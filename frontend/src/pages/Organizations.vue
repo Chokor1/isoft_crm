@@ -9,6 +9,11 @@
         :actions="organizationsListView.customListActions"
       />
       <Button
+        :label="showInactive ? __('Hide inactive') : __('Show inactive')"
+        :iconLeft="showInactive ? 'lucide-eye-off' : 'lucide-eye'"
+        @click="showInactive = !showInactive"
+      />
+      <Button
         variant="solid"
         :label="__('Create')"
         iconLeft="lucide-plus"
@@ -16,8 +21,11 @@
       />
     </template>
   </LayoutHeader>
+  <!-- keyed: the page filter is read once when the list is set up -->
   <ViewControls
+    :key="showInactive ? 'all' : 'active'"
     ref="viewControls"
+    :filters="showInactive ? {} : { disabled: 0 }"
     v-model="organizations"
     v-model:loadMore="loadMore"
     v-model:resizeColumn="triggerResize"
@@ -74,6 +82,7 @@ import OrganizationModal from '@/components/Modals/OrganizationModal.vue'
 import OrganizationsListView from '@/components/ListViews/OrganizationsListView.vue'
 import ViewControls from '@/components/ViewControls.vue'
 import { getMeta } from '@/stores/meta'
+import { usersStore } from '@/stores/users'
 import { formatDate, website } from '@/utils'
 import { timestampCell } from '@/composables/useTimelinePreferences'
 import { ref, computed } from 'vue'
@@ -82,8 +91,12 @@ import EmptyState from '../components/ListViews/EmptyState.vue'
 const { getFormattedPercent, getFormattedFloat, getFormattedCurrency } =
   getMeta('CRM Organization')
 
+const { getUser } = usersStore()
+
 const organizationsListView = ref(null)
 const showOrganizationModal = ref(false)
+// customers disabled in ERPNext stay in the CRM but out of the way
+const showInactive = ref(false)
 
 // organizations data is loaded in the ViewControls component
 const organizations = ref({})
@@ -136,6 +149,14 @@ const rows = computed(() => {
         _rows[row] = {
           label: organization.organization_name,
           logo: organization.organization_logo,
+        }
+      } else if (row === 'account_owner') {
+        _rows[row] = {
+          label:
+            organization.account_owner &&
+            getUser(organization.account_owner).full_name,
+          ...(organization.account_owner &&
+            getUser(organization.account_owner)),
         }
       } else if (row === 'website') {
         _rows[row] = website(organization.website)

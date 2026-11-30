@@ -6,7 +6,14 @@ from frappe import _
 
 def validate(doc, method):
 	set_full_name(doc)
+	set_organization_from_customer(doc)
 	update_deals_email_mobile_no(doc)
+
+
+def set_organization_from_customer(doc):
+	from crm.integrations.erpnext.customer_sync import set_contact_organization
+
+	set_contact_organization(doc)
 
 
 def set_full_name(doc):

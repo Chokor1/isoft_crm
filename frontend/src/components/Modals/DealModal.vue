@@ -87,7 +87,7 @@ import { isMobileView } from '@/composables/settings'
 import { showQuickEntryModal, quickEntryProps } from '@/composables/modals'
 import { useDocument } from '@/data/document'
 import { useTelemetry } from '@framework/ui/telemetry'
-import { Dialog, Switch, createResource } from 'frappe-ui'
+import { Dialog, Switch, call, createResource } from 'frappe-ui'
 import { computed, ref, onMounted, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -174,6 +174,30 @@ watch(
 
 const dealStatuses = computed(() => statusOptions('deal'))
 
+// A new record for an organization that has an account owner goes to that
+// salesperson, unless the owner was already changed by hand.
+let autoOwner = null
+function applyAccountOwner(organization) {
+  if (!organization) return
+  call('crm.integrations.erpnext.customer_sync.get_account_owner', {
+    organization,
+  })
+    .then((owner) => {
+      if (!owner || deal.doc.organization !== organization) return
+      if (deal.doc.deal_owner && deal.doc.deal_owner !== autoOwner) return
+      deal.doc.deal_owner = owner
+      autoOwner = owner
+    })
+    .catch(() => {})
+}
+
+watch(
+  () => deal.doc.organization,
+  (organization) => {
+    if (chooseExistingOrganization.value) applyAccountOwner(organization)
+  },
+)
+
 async function createDeal() {
   if (deal.doc.website && !deal.doc.website.startsWith('http')) {
     deal.doc.website = 'https://' + deal.doc.website
@@ -249,7 +273,9 @@ onMounted(() => {
 
   if (!deal.doc.deal_owner) {
     deal.doc.deal_owner = getUser().name
+    autoOwner = deal.doc.deal_owner
   }
+  applyAccountOwner(deal.doc.organization)
   if (!deal.doc.status && dealStatuses.value[0].value) {
     deal.doc.status = dealStatuses.value[0].value
   }

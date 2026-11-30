@@ -740,6 +740,15 @@ def create_customer_from_deal(doc, erpnext_crm_settings):
 			if doc.industry and not frappe.db.exists("Industry Type", doc.industry):
 				customer_data["industry"] = ""
 
+			if doc.organization:
+				# the organization may already be a customer, and a prospect's NIF goes with it
+				organization = frappe.db.get_value(
+					"CRM Organization", doc.organization, ["customer", "tax_id"], as_dict=True
+				) if frappe.get_meta("CRM Organization").has_field("customer") else None
+				if organization:
+					customer_data["existing_customer"] = organization.customer
+					customer_data["tax_id"] = organization.tax_id
+
 			customer_name = create_customer(customer_data)
 		else:
 			client = get_erpnext_site_client(erpnext_crm_settings)

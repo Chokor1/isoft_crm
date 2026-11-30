@@ -216,7 +216,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Organization-Side Panel": {
 			"doctype": "CRM Organization",
-			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_IJOV", "fields": ["organization_name", "company_description", "website", "territory", "industry", "no_of_employees", "address", "linkedin", "twitter", "facebook"]}]}]',
+			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_IJOV", "fields": ["organization_name", "tax_id", "account_owner", "customer", "customer_group", "company_description", "website", "territory", "industry", "no_of_employees", "address", "linkedin", "twitter", "facebook", "disabled"]}]}]',
 		},
 	}
 
@@ -549,7 +549,7 @@ def add_default_quick_filters():
 		"CRM Lead": ["lead_name", "email", "organization", "status", "source"],
 		"CRM Deal": ["organization", "status", "probability", "email"],
 		"Contact": ["status", "email_id", "phone"],
-		"CRM Organization": ["organization_name", "no_of_employees", "territory", "industry"],
+		"CRM Organization": ["organization_name", "tax_id", "account_owner", "territory", "industry"],
 		"CRM Task": ["title", "priority", "assigned_to", "status", "due_date"],
 		"CRM Call Log": ["telephony_medium", "type", "status", "from", "to"],
 		"Data Import": ["name", "reference_doctype", "status"],

@@ -165,9 +165,12 @@ def get_user_info(users: str | list):
 def get_organizations():
 	get_session_role_flags()
 
+	# The UI only reads logos from this store. With every ERPNext customer in the
+	# CRM, sending whole records for all of them on each page load is too much.
 	organizations = frappe.get_all(
 		"CRM Organization",
-		fields=["*"],
+		filters={"organization_logo": ["is", "set"]},
+		fields=["name", "organization_name", "organization_logo"],
 		order_by="name asc",
 	)
 

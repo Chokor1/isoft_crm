@@ -112,6 +112,23 @@
                     <span>{{ organization.doc.name }}</span>
                   </div>
                   <div
+                    v-if="organization.doc.customer"
+                    class="flex items-center gap-1.5 text-base text-ink-gray-8"
+                  >
+                    <Badge
+                      :label="
+                        organization.doc.disabled
+                          ? __('Inactive customer')
+                          : __('Customer')
+                      "
+                      :theme="organization.doc.disabled ? 'gray' : 'green'"
+                      variant="subtle"
+                    />
+                    <span v-if="organization.doc.tax_id">
+                      {{ __('NIF') }} {{ organization.doc.tax_id }}
+                    </span>
+                  </div>
+                  <div
                     v-if="organization.doc.website"
                     class="flex items-center gap-1.5 text-base text-ink-gray-8"
                   >
@@ -123,7 +140,14 @@
               </div>
               <div class="flex gap-1.5">
                 <Button
-                  v-if="canDelete"
+                  v-if="organization.doc.customer"
+                  :label="__('Open customer')"
+                  size="sm"
+                  iconLeft="lucide-external-link"
+                  @click="openCustomer"
+                />
+                <Button
+                  v-if="canDelete && !organization.doc.customer"
                   :label="__('Delete')"
                   theme="red"
                   size="sm"
@@ -386,6 +410,14 @@ function beforeFieldChange(data) {
 
 function website(url) {
   return url && url.replace(/^(?:https?:\/\/)?(?:www\.)?/i, '')
+}
+
+// The customer record itself (accounts, invoices) lives in ERPNext
+function openCustomer() {
+  window.open(
+    '/app/customer/' + encodeURIComponent(organization.doc.customer),
+    '_blank',
+  )
 }
 
 function openWebsite() {

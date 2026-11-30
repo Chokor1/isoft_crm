@@ -55,6 +55,14 @@
               size="sm"
             />
           </div>
+          <div v-else-if="column.key === 'account_owner'">
+            <UserAvatar
+              v-if="item.full_name"
+              class="flex items-center"
+              :user="item.name"
+              size="sm"
+            />
+          </div>
         </template>
         <template #default="{ label }">
           <div
@@ -161,6 +169,7 @@
   />
 </template>
 <script setup>
+import UserAvatar from '@/components/UserAvatar.vue'
 import HeartIcon from '@/components/Icons/HeartIcon.vue'
 import RatingInput from '@/components/Controls/RatingInput.vue'
 import ListBulkActions from '@/components/ListBulkActions.vue'

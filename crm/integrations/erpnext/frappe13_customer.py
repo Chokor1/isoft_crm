@@ -16,7 +16,10 @@ def create_customer(customer_data: dict) -> str | None:
 	contacts = _load(customer_data.pop("contacts", None)) or []
 	address = _load(customer_data.pop("address", None))
 
-	customer_name = frappe.db.exists("Customer", {"customer_name": customer_data.get("customer_name")})
+	existing = customer_data.pop("existing_customer", None)
+	customer_name = (existing if existing and frappe.db.exists("Customer", existing) else None) or frappe.db.exists(
+		"Customer", {"customer_name": customer_data.get("customer_name")}
+	)
 	if not customer_name:
 		meta = frappe.get_meta("Customer")
 		values = {

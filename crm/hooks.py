@@ -305,6 +305,12 @@ doc_events = {
 	"CRM Lead": {
 		"on_update": ["crm.automation.events.on_lead_update"],
 	},
+	# Every ERPNext Customer is a CRM Organization (crm/integrations/erpnext/customer_sync.py)
+	"Customer": {
+		"on_update": ["crm.integrations.erpnext.customer_sync.on_customer_update"],
+		"after_rename": ["crm.integrations.erpnext.customer_sync.after_customer_rename"],
+		"on_trash": ["crm.integrations.erpnext.customer_sync.on_customer_trash"],
+	},
 	"Sales Order": {
 		"before_validate": [
 			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.create_customer_on_sales_order"

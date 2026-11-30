@@ -60,9 +60,9 @@ import { isMobileView } from '@/composables/settings'
 import { showQuickEntryModal, quickEntryProps } from '@/composables/modals'
 import { useTelemetry } from '@framework/ui/telemetry'
 import { useCrmOnboarding } from '@/composables/onboarding'
-import { Dialog, createResource } from 'frappe-ui'
+import { Dialog, call, createResource } from 'frappe-ui'
 import { useDocument } from '@/data/document'
-import { computed, onMounted, ref, nextTick } from 'vue'
+import { computed, onMounted, ref, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 const props = defineProps({
@@ -183,6 +183,33 @@ async function createNewLead() {
   )
 }
 
+// A new record for an organization that has an account owner goes to that
+// salesperson, unless the owner was already changed by hand.
+let autoOwner = null
+function applyAccountOwner(organization) {
+  if (!organization) return
+  call('crm.integrations.erpnext.customer_sync.get_account_owner', {
+    organization,
+  })
+    .then((owner) => {
+      if (!owner || lead.doc.organization !== organization) return
+      if (lead.doc.lead_owner && lead.doc.lead_owner !== autoOwner) return
+      lead.doc.lead_owner = owner
+      autoOwner = owner
+    })
+    .catch(() => {})
+}
+
+// the organization on a lead is typed, so wait until the typing stops
+let organizationTimer = null
+watch(
+  () => lead.doc.organization,
+  (organization) => {
+    clearTimeout(organizationTimer)
+    organizationTimer = setTimeout(() => applyAccountOwner(organization), 500)
+  },
+)
+
 function openQuickEntryModal() {
   showQuickEntryModal.value = true
   quickEntryProps.value = { doctype: 'CRM Lead' }
@@ -195,7 +222,9 @@ onMounted(() => {
 
   if (!lead.doc?.lead_owner) {
     lead.doc.lead_owner = getUser().name
+    autoOwner = lead.doc.lead_owner
   }
+  applyAccountOwner(lead.doc.organization)
   if (!lead.doc?.status && leadStatuses.value[0]?.value) {
     lead.doc.status = leadStatuses.value[0].value
   }

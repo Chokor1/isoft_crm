@@ -8,6 +8,8 @@
  "engine": "InnoDB",
  "field_order": [
   "organization_name",
+  "tax_id",
+  "account_owner",
   "no_of_employees",
   "currency",
   "exchange_rate",
@@ -21,7 +23,8 @@
   "facebook",
   "territory",
   "industry",
-  "address"
+  "address",
+  "disabled"
  ],
  "fields": [
   {
@@ -29,7 +32,8 @@
    "fieldtype": "Data",
    "in_standard_filter": 1,
    "label": "Organization Name",
-   "unique": 1
+   "unique": 1,
+   "read_only_depends_on": "eval:doc.customer"
   },
   {
    "fieldname": "website",
@@ -85,7 +89,7 @@
    "options": "Address"
   },
   {
-   "description": "The rate used to convert the organization\u2019s currency to your crm's base currency (set in CRM Settings). It is set once when the currency is first added and doesn't change automatically.",
+   "description": "The rate used to convert the organization’s currency to your crm's base currency (set in CRM Settings). It is set once when the currency is first added and doesn't change automatically.",
    "fieldname": "exchange_rate",
    "fieldtype": "Float",
    "label": "Exchange Rate"
@@ -117,12 +121,36 @@
    "fieldtype": "Data",
    "label": "Facebook",
    "no_copy": 1
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "NIF",
+   "in_standard_filter": 1,
+   "read_only_depends_on": "eval:doc.customer",
+   "description": "Tax identification number. Comes from the ERPNext Customer once the organization is a customer."
+  },
+  {
+   "fieldname": "account_owner",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Account Owner",
+   "in_standard_filter": 1,
+   "description": "The salesperson responsible for this organization."
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Inactive",
+   "read_only": 1,
+   "description": "Set when the ERPNext Customer is disabled."
   }
  ],
  "image_field": "organization_logo",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-26 12:51:34.002222",
+ "modified": "2026-11-30 14:30:00.000000",
  "modified_by": "shariq@frappe.io",
  "module": "FCRM",
  "name": "CRM Organization",
