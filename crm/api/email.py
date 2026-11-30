@@ -60,10 +60,13 @@ def send_scheduled_email_now(name: str):
 
 def stamp_send_time(doc, method=None):
 	"""Date a scheduled email by when it went out, not when it was written."""
-	if doc.delivery_status != "Sent" or not doc.send_after:
+	# Frappe 13 port: Communication has no `send_after` (no scheduled sending), and this
+	# hook runs for every email on the site, so a missing field must not raise.
+	send_after = doc.get("send_after")
+	if doc.delivery_status != "Sent" or not send_after:
 		return
 	# Already stamped: the send happens after send_after, so the date has moved past it
-	if get_datetime(doc.communication_date) >= get_datetime(doc.send_after):
+	if get_datetime(doc.communication_date) >= get_datetime(send_after):
 		return
 	frappe.db.set_value(
 		"Communication", doc.name, "communication_date", now_datetime(), update_modified=False
