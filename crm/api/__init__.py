@@ -122,7 +122,10 @@ def accept_invitation(key: str | None = None):
 			# a new user has no password yet, send them to the set password page
 			# which logs them in and redirects to /crm once the password is set
 			user = frappe.get_doc("User", invitation.email)
-			frappe.local.response["location"] = user._reset_password()
+			# Frappe 13 port: v13 names it `reset_password`; same return value (the link)
+			frappe.local.response["location"] = (
+				getattr(user, "_reset_password", None) or user.reset_password
+			)()
 		else:
 			frappe.local.login_manager.login_as(invitation.email)
 			frappe.local.response["location"] = "/crm"
@@ -187,7 +190,7 @@ def get_file_uploader_defaults(doctype: str):
 		make_attachments_public = meta.get("make_attachments_public")
 
 	return {
-		"allowed_file_types": frappe.get_system_settings("allowed_file_extensions"),
+		"allowed_file_types": frappe.get_system_settings("allowed_file_extensions", ignore_if_not_exists=True),
 		"max_file_size": get_max_file_size(),
 		"max_number_of_files": max_number_of_files,
 		"make_attachments_public": bool(make_attachments_public),

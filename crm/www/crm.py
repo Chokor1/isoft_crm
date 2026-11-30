@@ -53,7 +53,8 @@ def redirect_to_set_password():
 		return
 
 	user = frappe.get_doc("User", frappe.session.user)
-	link = user._reset_password()
+	# Frappe 13 port: v13 names it `reset_password`; same return value (the link)
+	link = (getattr(user, "_reset_password", None) or user.reset_password)()
 
 	# this is a GET request, which is rolled back unless a commit is requested
 	frappe.local.flags.commit = True

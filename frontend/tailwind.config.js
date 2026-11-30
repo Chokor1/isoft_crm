@@ -6,9 +6,10 @@ export default {
     './index.html',
     './src/**/*.{vue,js,ts,jsx,tsx}',
     ...frappeUIContent,
-    // linked @framework/ui source (apps/frappe/ui/src) — scan so its utility and
-    // arbitrary-variant classes (e.g. Notifications TabButtons overrides) are generated
-    '../../frappe/ui/src/**/*.{vue,js,ts,jsx,tsx}',
+    // @framework/ui source — scan so its utility and arbitrary-variant classes
+    // (e.g. Notifications TabButtons overrides) are generated.
+    // Frappe 13 port: vendored in ./framework-ui (v13 has no apps/frappe/ui)
+    './framework-ui/src/**/*.{vue,js,ts,jsx,tsx}',
   ],
   safelist: [
     '!text-gray-700',

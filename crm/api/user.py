@@ -66,7 +66,7 @@ def needs_password_setup() -> bool:
 	if has_password(user):
 		return False
 
-	if frappe.get_system_settings("disable_user_pass_login"):
+	if frappe.get_system_settings("disable_user_pass_login", ignore_if_not_exists=True):
 		return False
 
 	if frappe.db.get_single_value("LDAP Settings", "enabled"):
