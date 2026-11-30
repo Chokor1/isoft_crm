@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import frappe
+# Frappe 13 port: v13 turns every public name in this file into a hook and pickles
+# the result, and a module cannot be pickled. Underscore names are skipped.
+import frappe as _frappe
 
 app_name = "crm"
 app_title = "Frappe CRM"
@@ -255,7 +257,7 @@ extend_doctype_class = {
 }
 
 # Frappe v15 has no extend_doctype_class
-if int(frappe.__version__.split(".")[0]) < 16:
+if int(_frappe.__version__.split(".")[0]) < 16:
 	override_doctype_class["Data Import"] = "crm.overrides.data_import.DataImportV15"
 	override_doctype_class["Assignment Rule"] = "crm.overrides.assignment_rule.CRMAssignmentRuleV15"
 
