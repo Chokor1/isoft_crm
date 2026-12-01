@@ -4,7 +4,8 @@ Every 15 minutes each salesperson gets an in-app CRM notification for:
 * a task falling due within the next 30 minutes,
 * a task that has gone overdue (once),
 * a planned visit starting within the next hour,
-* a planned visit that has taken place but has no outcome recorded (once).
+* a planned visit that has taken place but has no outcome recorded (once),
+* a deal whose quotation is due by tomorrow and has none yet (once).
 
 A flag on the task or visit records each reminder, and changing the due date or
 the visit date clears it, so a rescheduled item is reminded again.
@@ -98,6 +99,7 @@ def send_reminders():
 	_tasks_overdue(now)
 	_visits_soon(now)
 	_visits_without_outcome(now)
+	_quotes_due(now)
 	frappe.db.commit()
 
 
@@ -207,6 +209,30 @@ def _visits_without_outcome(now):
 			{"outcome_reminder_sent": 1, "reminder_sent": 1},
 			update_modified=False,
 		)
+
+
+def _quotes_due(now):
+	"""An RFQ whose quote is due by tomorrow and has no quotation yet."""
+	if not frappe.get_meta("CRM Deal").has_field("quote_due_date"):
+		return
+	open_statuses = frappe.get_all("CRM Deal Status", filters={"type": ["not in", ["Won", "Lost"]]}, pluck="name")
+	deals = frappe.get_all(
+		"CRM Deal",
+		filters={
+			"quote_due_date": ["<=", add_to_date(now, days=1).date()],
+			"quotation_count": 0,
+			"quote_due_reminder_sent": 0,
+			"status": ["in", open_statuses],
+		},
+		fields=["name", "organization", "lead_name", "rfq_number", "quote_due_date", "deal_owner", "owner"],
+	)
+	for deal in deals:
+		title = deal.organization or deal.lead_name or deal.name
+		detail = _("due {0}").format(format_datetime(deal.quote_due_date, "dd-MM-yyyy"))
+		if deal.rfq_number:
+			detail = _("RFQ {0}").format(deal.rfq_number) + " · " + detail
+		notify(deal.deal_owner or deal.owner, _line(_("Quotation due:"), title, detail), "CRM Deal", deal.name, "CRM Deal", deal.name)
+		frappe.db.set_value("CRM Deal", deal.name, "quote_due_reminder_sent", 1, update_modified=False)
 
 
 # ---------------------------------------------------------------------------

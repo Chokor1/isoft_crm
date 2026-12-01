@@ -438,6 +438,10 @@ def get_deal_quotations(crm_deal: str):
 		)
 		for row in rows:
 			row["url"] = get_url_to_form("Quotation", row["name"])
+		# statuses ERPNext writes directly (Ordered, Lost, Expired) reach the deal here
+		from crm.pipeline import refresh_deal_quotations
+
+		refresh_deal_quotations(crm_deal)
 		return rows
 
 	client = get_erpnext_site_client(settings)

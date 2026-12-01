@@ -79,6 +79,17 @@
   "last_responded_on",
   "log_tab",
   "status_change_log",
+  "rfq_tab",
+  "rfq_number",
+  "rfq_date",
+  "quote_due_date",
+  "column_break_rfq",
+  "latest_quotation",
+  "quotation_status",
+  "quoted_amount",
+  "quotation_currency",
+  "quotation_count",
+  "quote_due_reminder_sent",
   "lost_details_tab",
   "lost_reason",
   "lost_notes"
@@ -510,12 +521,87 @@
    "fieldtype": "Data",
    "label": "Facebook",
    "no_copy": 1
+  },
+  {
+   "fieldname": "rfq_tab",
+   "fieldtype": "Section Break",
+   "label": "RFQ & Quotation"
+  },
+  {
+   "fieldname": "rfq_number",
+   "fieldtype": "Data",
+   "label": "Customer RFQ No.",
+   "description": "The customer's own reference for the request for quotation."
+  },
+  {
+   "fieldname": "rfq_date",
+   "fieldtype": "Date",
+   "label": "RFQ Received On",
+   "description": "Setting this moves the deal to the RFQ Received stage if it is earlier in the pipeline."
+  },
+  {
+   "fieldname": "quote_due_date",
+   "fieldtype": "Date",
+   "label": "Quote Due By",
+   "description": "The date the customer expects our quotation. The owner is reminded the day before if no quotation exists."
+  },
+  {
+   "fieldname": "column_break_rfq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latest_quotation",
+   "fieldtype": "Data",
+   "label": "Latest Quotation",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "quotation_status",
+   "fieldtype": "Data",
+   "label": "Quotation Status",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "quoted_amount",
+   "fieldtype": "Currency",
+   "label": "Quoted Amount",
+   "options": "quotation_currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "quotation_currency",
+   "fieldtype": "Link",
+   "label": "Quotation Currency",
+   "options": "Currency",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "quotation_count",
+   "fieldtype": "Int",
+   "label": "Quotations",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "quote_due_reminder_sent",
+   "fieldtype": "Check",
+   "label": "Quote Due Reminder Sent",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-25 14:53:55.000000",
+ "modified": "2026-12-01 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Deal",

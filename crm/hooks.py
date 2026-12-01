@@ -318,13 +318,25 @@ doc_events = {
 	},
 	"Quotation": {
 		"after_insert": [
-			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change"
+			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change",
+			"crm.pipeline.on_quotation_event",
 		],
 		"on_update": [
-			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change"
+			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change",
+			"crm.pipeline.on_quotation_event",
 		],
+		"on_submit": [
+			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change",
+			"crm.pipeline.on_quotation_event",
+		],
+		"on_cancel": [
+			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change",
+			"crm.pipeline.on_quotation_event",
+		],
+		"on_update_after_submit": ["crm.pipeline.on_quotation_event"],
 		"on_trash": [
-			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change"
+			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.notify_deal_quotation_change",
+			"crm.pipeline.on_quotation_event",
 		],
 	},
 	"Item": {
@@ -360,6 +372,7 @@ doc_events = {
 scheduler_events = {
 	"hourly": ["crm.automation.events.emit_overdue_tasks"],
 	"daily": [
+		"crm.pipeline.refresh_open_deals",
 		"crm.fcrm.doctype.crm_invitation.crm_invitation.expire_invitations",
 		"crm.fcrm.doctype.crm_view_settings.crm_view_settings.clear_old_versions",
 		"crm.telemetry.capture_feature_state",

@@ -108,35 +108,41 @@ def add_default_deal_statuses():
 			"probability": 25,
 			"position": 2,
 		},
+		"RFQ Received": {
+			"color": "blue",
+			"type": "Ongoing",
+			"probability": 40,
+			"position": 3,
+		},
 		"Proposal/Quotation": {
 			"color": "blue",
 			"type": "Ongoing",
 			"probability": 50,
-			"position": 3,
+			"position": 4,
 		},
 		"Negotiation": {
 			"color": "yellow",
 			"type": "Ongoing",
 			"probability": 70,
-			"position": 4,
+			"position": 5,
 		},
 		"Ready to Close": {
 			"color": "purple",
 			"type": "Ongoing",
 			"probability": 90,
-			"position": 5,
+			"position": 6,
 		},
 		"Won": {
 			"color": "green",
 			"type": "Won",
 			"probability": 100,
-			"position": 6,
+			"position": 7,
 		},
 		"Lost": {
 			"color": "red",
 			"type": "Lost",
 			"probability": 0,
-			"position": 7,
+			"position": 8,
 		},
 	}
 
@@ -212,7 +218,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Deal-Side Panel": {
 			"doctype": "CRM Deal",
-			"layout": '[{"label": "Contacts", "name": "contacts_section", "opened": true, "editable": false, "contacts": []}, {"label": "Organization Details", "name": "organization_section", "opened": true, "columns": [{"name": "column_na2Q", "fields": ["organization", "company_description", "industry", "no_of_employees", "website", "territory", "annual_revenue", "closed_date", "probability", "next_step", "deal_owner", "linkedin", "twitter", "facebook"]}]}]',
+			"layout": '[{"label": "Contacts", "name": "contacts_section", "opened": true, "editable": false, "contacts": []}, {"label": "Organization Details", "name": "organization_section", "opened": true, "columns": [{"name": "column_na2Q", "fields": ["organization", "company_description", "industry", "no_of_employees", "website", "territory", "annual_revenue", "closed_date", "probability", "next_step", "deal_owner", "linkedin", "twitter", "facebook"]}]}, {"label": "RFQ & Quotation", "name": "rfq_quotation_section", "opened": true, "columns": [{"name": "column_rfqQ", "fields": ["rfq_number", "rfq_date", "quote_due_date", "latest_quotation", "quotation_status", "quoted_amount", "quotation_count"]}]}]',
 		},
 		"Contact-Side Panel": {
 			"doctype": "Contact",

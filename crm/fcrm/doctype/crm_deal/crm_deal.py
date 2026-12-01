@@ -89,7 +89,10 @@ class CRMDeal(Document):
 		self.set_sla()
 
 	def validate(self):
+		from crm.pipeline import on_deal_validate
+
 		self.validate_status()
+		on_deal_validate(self)
 		self.set_primary_contact()
 		self.set_primary_email_mobile_no()
 		if not self.is_new() and self.has_value_changed("deal_owner") and self.deal_owner:

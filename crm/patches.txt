@@ -42,3 +42,4 @@ crm.patches.v1_0.add_user_email_subject_fields
 crm.patches.v1_0.sync_erpnext_customers
 crm.patches.v1_0.add_crm_visit
 crm.patches.v1_0.add_follow_up_reminders
+crm.patches.v1_0.add_rfq_and_quotation_tracking
