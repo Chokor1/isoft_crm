@@ -47,6 +47,9 @@ class CRMVisit(Document):
 		self.set_organization()
 
 	def validate(self):
+		from crm.followups import reset_visit_reminders
+
+		reset_visit_reminders(self)
 		if self.reference_doctype and self.reference_doctype not in REFERENCE_DOCTYPES:
 			frappe.throw(_("A visit can only be linked to a lead or a deal."))
 		if self.status == "Done":

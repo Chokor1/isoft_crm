@@ -75,6 +75,28 @@
           />
         </div>
       </div>
+      <div class="h-px border-t mx-2 border-outline-elevation-2" />
+      <div class="flex gap-4 items-center justify-between py-3 px-2">
+        <div class="flex flex-col">
+          <div class="text-p-base-medium text-ink-gray-7 truncate">
+            {{ __('Email follow-up reminders') }}
+          </div>
+          <div class="text-p-sm text-ink-gray-5">
+            {{
+              __(
+                'Each morning at 7:00, email every salesperson their overdue tasks, tasks due today, today’s visits and visits still without an outcome. Reminders inside the CRM are always on.',
+              )
+            }}
+          </div>
+        </div>
+        <div>
+          <Switch
+            v-model="settings.doc.email_follow_up_reminders"
+            size="sm"
+            @click.stop="toggle('email_follow_up_reminders')"
+          />
+        </div>
+      </div>
       <div class="h-px border-t mx-2 border-outline-gray-modals" />
       <div class="flex gap-4 items-center justify-between py-3 px-2">
         <div class="flex flex-col">

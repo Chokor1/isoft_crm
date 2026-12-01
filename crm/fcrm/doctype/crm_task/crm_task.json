@@ -18,7 +18,9 @@
   "status",
   "due_date",
   "section_break_bzhd",
-  "description"
+  "description",
+  "reminder_sent",
+  "overdue_reminder_sent"
  ],
  "fields": [
   {
@@ -86,11 +88,29 @@
    "fieldtype": "Dynamic Link",
    "label": "Reference Doc",
    "options": "reference_doctype"
+  },
+  {
+   "default": "0",
+   "fieldname": "reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "label": "Due Reminder Sent"
+  },
+  {
+   "default": "0",
+   "fieldname": "overdue_reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "label": "Overdue Reminder Sent"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-26 12:55:16.304522",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "shariq@frappe.io",
  "module": "FCRM",
  "name": "CRM Task",

@@ -33,6 +33,10 @@ class CRMTask(Document):
 		self.assign_to()
 
 	def validate(self):
+		from crm.followups import reset_task_reminders
+
+		reset_task_reminders(self)
+
 		if self.is_new() or not self.assigned_to:
 			return
 

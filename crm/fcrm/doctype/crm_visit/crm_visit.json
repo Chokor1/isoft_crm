@@ -23,7 +23,9 @@
   "next_step",
   "section_break_reference",
   "reference_doctype",
-  "reference_docname"
+  "reference_docname",
+  "reminder_sent",
+  "outcome_reminder_sent"
  ],
  "fields": [
   {
@@ -129,11 +131,29 @@
    "label": "Reference Name",
    "options": "reference_doctype",
    "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "label": "Reminder Sent"
+  },
+  {
+   "default": "0",
+   "fieldname": "outcome_reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "label": "Outcome Reminder Sent"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-01 10:00:00.000000",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Visit",

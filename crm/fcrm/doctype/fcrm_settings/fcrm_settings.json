@@ -14,6 +14,7 @@
   "update_timestamp_on_new_communication",
   "auto_mark_replied_on_response",
   "auto_reopen_on_new_communication",
+  "email_follow_up_reminders",
   "activity_timeline_section",
   "crm_timeline_timestamp_format",
   "crm_timeline_sort_order",
@@ -184,12 +185,19 @@
    "fieldtype": "Check",
    "hidden": 1,
    "label": "Setup Completed"
+  },
+  {
+   "default": "0",
+   "fieldname": "email_follow_up_reminders",
+   "fieldtype": "Check",
+   "label": "Email follow-up reminders",
+   "description": "Each morning, email every salesperson their overdue tasks, tasks due today, today's visits and visits still without an outcome. In-app reminders are always on."
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-09-28 07:10:34.454744",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "FCRM Settings",

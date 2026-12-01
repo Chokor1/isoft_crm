@@ -24,7 +24,7 @@
     >
       <RouterLink
         v-for="n in notifications.data"
-        :key="n.comment"
+        :key="n.name"
         :to="getRoute(n)"
         class="flex cursor-pointer items-start gap-3 px-2.5 py-3 hover:bg-surface-gray-2"
         @click="mark_doc_as_read(n.comment || n.notification_type_doc)"
@@ -35,6 +35,18 @@
             :class="[n.read ? 'bg-transparent' : 'bg-surface-gray-10']"
           />
           <WhatsAppIcon v-if="n.type == 'WhatsApp'" class="size-7" />
+          <div
+            v-else-if="['Reminder', 'Support'].includes(n.type)"
+            class="flex size-7 items-center justify-center rounded-full bg-surface-gray-3 text-ink-gray-7"
+          >
+            <span
+              :class="
+                n.type == 'Support' ? 'lucide-life-buoy' : 'lucide-alarm-clock'
+              "
+              class="size-4"
+              aria-hidden="true"
+            />
+          </div>
           <UserAvatar v-else :user="n.from_user.name" size="lg" />
         </div>
         <div>
@@ -93,12 +105,20 @@ onMounted(() => {
 })
 
 function getRoute(notification) {
+  // reminders about a task or visit with no lead or deal open their list
+  if (['Tasks', 'Visits'].includes(notification.route_name)) {
+    return { name: notification.route_name }
+  }
   let params = {
     leadId: notification.reference_name,
   }
   if (notification.route_name === 'Deal') {
     params = {
       dealId: notification.reference_name,
+    }
+  } else if (notification.route_name === 'Organization') {
+    params = {
+      organizationId: notification.reference_name,
     }
   }
   return {

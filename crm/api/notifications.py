@@ -19,6 +19,7 @@ def get_notifications():
 	for notification in notifications:
 		_notifications.append(
 			{
+				"name": notification.name,
 				"creation": notification.creation,
 				"from_user": {
 					"name": notification.from_user,
@@ -33,7 +34,7 @@ def get_notifications():
 				"notification_type_doc": notification.notification_type_doc,
 				"reference_doctype": ("deal" if notification.reference_doctype == "CRM Deal" else "lead"),
 				"reference_name": notification.reference_name,
-				"route_name": ("Deal" if notification.reference_doctype == "CRM Deal" else "Lead"),
+				"route_name": get_route_name(notification),
 			}
 		)
 
@@ -56,6 +57,19 @@ def mark_as_read(doc: str | None = None):
 		d.save()
 
 
+ROUTES = {"CRM Deal": "Deal", "CRM Lead": "Lead", "CRM Organization": "Organization"}
+# a reminder about a task or visit that belongs to no record opens its list
+LIST_ROUTES = {"CRM Task": "Tasks", "CRM Visit": "Visits"}
+
+
+def get_route_name(notification):
+	if notification.reference_doctype in ROUTES and notification.reference_name:
+		return ROUTES[notification.reference_doctype]
+	if notification.type in ("Reminder", "Support"):
+		return LIST_ROUTES.get(notification.notification_type_doctype, "")
+	return "Lead"
+
+
 def get_hash(notification):
 	_hash = ""
 	if notification.type == "Mention" and notification.notification_type_doc:
@@ -65,6 +79,9 @@ def get_hash(notification):
 
 	if notification.type == "WhatsApp":
 		_hash = "#whatsapp"
+
+	if notification.type == "Reminder" and notification.reference_doctype in ("CRM Lead", "CRM Deal"):
+		_hash = {"CRM Task": "#tasks", "CRM Visit": "#visits"}.get(notification.notification_type_doctype, "")
 
 	if notification.type == "Assignment" and notification.notification_type_doctype == "CRM Task":
 		_hash = "#tasks"
