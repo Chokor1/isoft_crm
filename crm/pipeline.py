@@ -114,3 +114,31 @@ def refresh_open_deals():
 	):
 		refresh_deal_quotations(deal)
 	frappe.db.commit()
+
+
+# ---------------------------------------------------------------------------
+# competitors on lost deals
+# ---------------------------------------------------------------------------
+
+COMPETITOR_REASONS = ("Competition", "Pricing")
+
+
+def validate_lost_to_competitor(doc):
+	"""Lost on Competition or Pricing: say to whom, and on Pricing at what price.
+	The winning offer is also kept in the deal's competitor offers."""
+	from frappe import _
+
+	if not doc.status or frappe.get_cached_value("CRM Deal Status", doc.status, "type") != "Lost":
+		return
+	if doc.lost_reason not in COMPETITOR_REASONS:
+		return
+	if not doc.lost_to_competitor:
+		frappe.throw(_("Choose the competitor the deal was lost to."), frappe.ValidationError)
+	if doc.lost_reason == "Pricing" and not doc.competitor_price:
+		frappe.throw(_("Enter the competitor's winning price."), frappe.ValidationError)
+	row = next((r for r in doc.get("competitors") or [] if r.competitor == doc.lost_to_competitor), None)
+	if not row:
+		row = doc.append("competitors", {"competitor": doc.lost_to_competitor})
+	if doc.competitor_price:
+		row.price = doc.competitor_price
+		row.currency = doc.currency

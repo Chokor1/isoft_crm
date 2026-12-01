@@ -27,7 +27,8 @@ def add_or_remove_lost_reason_section_in_sidepanel(doc):
 		"columns": [
 			{
 				"name": "lost_reason_column",
-				"fields": ["lost_reason", "lost_notes"],
+				"fields": ["lost_reason", "lost_notes"]
+				+ (["lost_to_competitor", "competitor_price"] if doctype == "CRM Deal" else []),
 			}
 		],
 	}

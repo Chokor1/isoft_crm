@@ -90,9 +90,13 @@
   "quotation_currency",
   "quotation_count",
   "quote_due_reminder_sent",
+  "competitors_section",
+  "competitors",
   "lost_details_tab",
   "lost_reason",
-  "lost_notes"
+  "lost_notes",
+  "lost_to_competitor",
+  "competitor_price"
  ],
  "fields": [
   {
@@ -596,12 +600,40 @@
    "hidden": 1,
    "read_only": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "competitors_section",
+   "fieldtype": "Section Break",
+   "label": "Competitor Offers"
+  },
+  {
+   "fieldname": "competitors",
+   "fieldtype": "Table",
+   "label": "Competitor Offers",
+   "options": "CRM Deal Competitor",
+   "description": "Other suppliers the customer is considering, and their price."
+  },
+  {
+   "fieldname": "lost_to_competitor",
+   "fieldtype": "Link",
+   "label": "Lost To",
+   "options": "CRM Competitor",
+   "depends_on": "eval:['Competition','Pricing'].includes(doc.lost_reason)",
+   "description": "Required when the lost reason is Competition or Pricing."
+  },
+  {
+   "fieldname": "competitor_price",
+   "fieldtype": "Currency",
+   "label": "Their Winning Price",
+   "options": "currency",
+   "depends_on": "eval:['Competition','Pricing'].includes(doc.lost_reason)",
+   "description": "Required when the lost reason is Pricing."
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-01 13:00:00.000000",
+ "modified": "2026-12-01 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Deal",

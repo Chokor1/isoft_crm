@@ -201,6 +201,10 @@ def add_default_fields_layout(force=False):
 			"doctype": "FCRM Note",
 			"layout": '[{"name":"details_section","columns":[{"name":"column_o2s9","fields":["title", "content"]}]}]',
 		},
+		"CRM Competitor-Quick Entry": {
+			"doctype": "CRM Competitor",
+			"layout": '[{"name":"first_tab","sections":[{"name":"competitor_section","columns":[{"name":"column_cP1a","fields":["competitor_name","website","notes"]}]}]}]',
+		},
 		"CRM Visit-Quick Entry": {
 			"doctype": "CRM Visit",
 			"layout": '[{"name":"first_tab","sections":[{"name":"visit_section","columns":[{"name":"column_vS1a","fields":["subject"]}]},{"name":"when_section","hideBorder":true,"columns":[{"name":"column_vS2a","fields":["visit_type","start","duration"]},{"name":"column_vS2b","fields":["status","salesperson","location"]}]},{"name":"who_section","hideBorder":true,"columns":[{"name":"column_vS3a","fields":["organization","attendees"]}]},{"name":"outcome_section","hideBorder":true,"columns":[{"name":"column_vS4a","fields":["outcome","next_step"]}]}]}]',

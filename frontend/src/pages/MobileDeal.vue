@@ -671,12 +671,26 @@ async function triggerStatusChange(value) {
 
 const showLostReasonModal = ref(false)
 
+// lost on Competition or Pricing: the dialog must also capture the competitor
+function needsCompetitor(d) {
+  if (getDealStatus(d.status).type !== 'Lost') return false
+  if (!['Competition', 'Pricing'].includes(d.lost_reason)) return false
+  return (
+    !d.lost_to_competitor ||
+    (d.lost_reason === 'Pricing' && !d.competitor_price)
+  )
+}
+
 function setLostReason() {
   if (
     getDealStatus(doc.value.status).type !== 'Lost' ||
     (doc.value.lost_reason && doc.value.lost_reason !== 'Other') ||
     (doc.value.lost_reason === 'Other' && doc.value.lost_notes)
   ) {
+    if (needsCompetitor(doc.value)) {
+      showLostReasonModal.value = true
+      return
+    }
     document.save.submit()
     return
   }
