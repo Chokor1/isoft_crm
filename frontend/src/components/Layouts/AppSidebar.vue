@@ -204,6 +204,7 @@ import LeadsIcon from '@/components/Icons/LeadsIcon.vue'
 import NoteIcon from '@/components/Icons/NoteIcon.vue'
 import OrganizationsIcon from '@/components/Icons/OrganizationsIcon.vue'
 import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
+import VisitIcon from '@/components/Icons/VisitIcon.vue'
 import TaskIcon from '@/components/Icons/TaskIcon.vue'
 import CollapseSidebar from '@/components/Icons/CollapseSidebar.vue'
 import NotificationsIcon from '@/components/Icons/NotificationsIcon.vue'
@@ -332,6 +333,8 @@ function getIcon(routeName, icon) {
       return OrganizationsIcon
     case 'Notes':
       return NoteIcon
+    case 'Visits':
+      return VisitIcon
     case 'Call Logs':
       return PhoneIcon
     default:

@@ -214,8 +214,10 @@ def _on_customer_trash(customer: str):
 	organization = frappe.db.get_value(ORGANIZATION, {"customer": customer}, "name")
 	if not organization:
 		return
-	in_use = frappe.db.exists("CRM Deal", {"organization": organization}) or frappe.db.exists(
-		"CRM Lead", {"organization": organization}
+	in_use = (
+		frappe.db.exists("CRM Deal", {"organization": organization})
+		or frappe.db.exists("CRM Lead", {"organization": organization})
+		or frappe.db.exists("CRM Visit", {"organization": organization})
 	)
 	if in_use:
 		# keep the sales history; the organization goes back to being a prospect

@@ -24,6 +24,12 @@
         iconLeft="lucide-plus"
         @click="showDealModal = true"
       />
+      <Button
+        v-if="activeTab === 'visits'"
+        :label="__('New Visit')"
+        iconLeft="lucide-plus"
+        @click="visitActions.showVisit()"
+      />
       <Link
         v-if="activeTab === 'contacts'"
         value=""
@@ -209,6 +215,18 @@
           :columns="columns"
           :options="{ selectable: false, showTooltip: false }"
         />
+        <div
+          v-if="tab.value === 'visits' && rows.length"
+          class="mt-2 px-3 sm:px-5"
+        >
+          <div v-for="(visit, i) in rows" :key="visit.name">
+            <VisitArea :visit="visit" :modalRef="visitActions" />
+            <div
+              v-if="i < rows.length - 1"
+              class="h-px border-t border-outline-elevation-2"
+            />
+          </div>
+        </div>
         <EmptyState
           v-if="!rows.length"
           :icon="tab.iconLeft"
@@ -216,7 +234,9 @@
           :description="
             tab.value === 'deals'
               ? __('Use New Deal to create a deal for this organization.')
-              : ''
+              : tab.value === 'visits'
+                ? __('Use New Visit to plan or record a visit or meeting.')
+                : ''
           "
         />
       </template>
@@ -259,6 +279,8 @@ import WebsiteIcon from '@/components/Icons/WebsiteIcon.vue'
 import CameraIcon from '@/components/Icons/CameraIcon.vue'
 import DealsIcon from '@/components/Icons/DealsIcon.vue'
 import ContactsIcon from '@/components/Icons/ContactsIcon.vue'
+import VisitIcon from '@/components/Icons/VisitIcon.vue'
+import VisitArea from '@/components/Activities/VisitArea.vue'
 import DeleteLinkedDocModal from '@/components/DeleteLinkedDocModal.vue'
 import ContactModal from '@/components/Modals/ContactModal.vue'
 import DealModal from '@/components/Modals/DealModal.vue'
@@ -276,6 +298,7 @@ import {
   validateIsImageFile,
   setupCustomizations,
   openWebsite as openExternalWebsite,
+  nowDatetime,
 } from '@/utils'
 import { timestampCell } from '@/composables/useTimelinePreferences'
 import {
@@ -474,7 +497,67 @@ const tabs = [
     iconLeft: ContactsIcon,
     count: computed(() => contacts.data?.length),
   },
+  {
+    value: 'visits',
+    label: 'Visits',
+    iconLeft: VisitIcon,
+    count: computed(() => visits.data?.length),
+  },
 ]
+
+// Visits to this organization, whether or not they belong to a deal
+const visits = createListResource({
+  type: 'list',
+  doctype: 'CRM Visit',
+  cache: ['visits', props.organizationId],
+  fields: [
+    'name',
+    'subject',
+    'visit_type',
+    'status',
+    'start',
+    'duration',
+    'location',
+    'salesperson',
+    'outcome',
+    'next_step',
+    'organization',
+  ],
+  filters: {
+    organization: props.organizationId,
+  },
+  orderBy: 'start desc',
+  pageLength: 50,
+  auto: true,
+})
+
+const visitActions = {
+  showVisit(visit) {
+    showModal({
+      name: visit?.name,
+      doctype: 'CRM Visit',
+      title: 'Visit',
+      // the dialog applies defaults when editing too, so only a new visit gets them
+      defaults: visit?.name
+        ? {}
+        : {
+            organization: props.organizationId,
+            visit_type: 'Visit',
+            status: 'Planned',
+            salesperson: getUser().name,
+            start: nowDatetime(),
+          },
+      callbacks: {
+        afterInsert: () => visits.reload(),
+        afterUpdate: () => visits.reload(),
+      },
+    })
+  },
+  async deleteVisit(name) {
+    await call('frappe.client.delete', { doctype: 'CRM Visit', name })
+    visits.reload()
+  },
+}
 
 const deals = createListResource({
   type: 'list',
@@ -536,6 +619,7 @@ async function addContact(contact) {
 }
 
 const rows = computed(() => {
+  if (activeTab.value === 'visits') return visits.data || []
   let list = activeTab.value === 'deals' ? deals : contacts
 
   if (!list.data) return []

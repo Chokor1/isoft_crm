@@ -39,6 +39,13 @@ export function formatDate(date, format, onlyDate = false, onlyTime = false) {
   return dayjsLocal(date).format(format)
 }
 
+// Now as the site's datetime string ("YYYY-MM-DD HH:mm:ss"), for a Datetime field default
+export function nowDatetime() {
+  const d = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:00`
+}
+
 export function formatDuration(totalSeconds, longForm = false) {
   if (
     totalSeconds === null ||

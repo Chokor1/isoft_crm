@@ -74,6 +74,15 @@
       <div v-else-if="title == 'Tasks'" class="px-3 pb-3 sm:px-10 sm:pb-5">
         <TaskArea :modalRef="modalRef" :tasks="activities" :doctype="doctype" />
       </div>
+      <div v-else-if="title == 'Visits'" class="px-3 pb-3 sm:px-10 sm:pb-5">
+        <div v-for="(visit, i) in activities" :key="visit.name">
+          <VisitArea :visit="visit" :modalRef="modalRef" />
+          <div
+            v-if="i < activities.length - 1"
+            class="h-px border-t border-outline-elevation-2"
+          />
+        </div>
+      </div>
       <div v-else-if="title == 'Calls'" class="activity">
         <div v-for="(call, i) in activities" :key="call.name">
           <div
@@ -144,6 +153,7 @@
                   'communication',
                   'incoming_call',
                   'outgoing_call',
+                  'visit',
                 ].includes(activity.activity_type),
               }"
             >
@@ -307,6 +317,12 @@
             class="mb-4"
           >
             <CallArea :activity="activity" />
+          </div>
+          <div
+            v-else-if="activity.activity_type == 'visit'"
+            class="mb-4 rounded-md border border-outline-gray-modals"
+          >
+            <VisitArea :visit="activity" :modalRef="modalRef" readonly />
           </div>
           <div v-else class="mb-4 flex flex-col gap-2 py-1.5">
             <div class="flex items-center justify-stretch gap-2 text-base">
@@ -519,6 +535,8 @@ import CallArea from '@/components/Activities/CallArea.vue'
 import NoteArea from '@/components/Activities/NoteArea.vue'
 import { useNoteView } from '@/composables/noteView'
 import TaskArea from '@/components/Activities/TaskArea.vue'
+import VisitArea from '@/components/Activities/VisitArea.vue'
+import VisitIcon from '@/components/Icons/VisitIcon.vue'
 import AttachmentArea from '@/components/Activities/AttachmentArea.vue'
 import QuotationsList from '@/components/Activities/QuotationsList.vue'
 import DataFields from '@/components/Activities/DataFields.vue'
@@ -633,8 +651,8 @@ const all_activities = createResource({
   params: { name: props.docname },
   cache: ['activity', props.docname],
   auto: true,
-  transform: ([versions, calls, notes, tasks, attachments]) => {
-    return { versions, calls, notes, tasks, attachments }
+  transform: ([versions, calls, notes, tasks, attachments, visits]) => {
+    return { versions, calls, notes, tasks, attachments, visits: visits || [] }
   },
   onSuccess: () =>
     nextTick(() => {
@@ -751,9 +769,11 @@ const replyMessage = ref({})
 
 function get_activities() {
   if (!all_activities.data?.versions) return []
-  if (!all_activities.data?.calls.length)
-    return all_activities.data.versions || []
-  return [...all_activities.data.versions, ...all_activities.data.calls]
+  return [
+    ...all_activities.data.versions,
+    ...(all_activities.data.calls || []),
+    ...(all_activities.data.visits || []),
+  ]
 }
 
 const activities = computed(() => {
@@ -776,6 +796,12 @@ const activities = computed(() => {
   } else if (title.value == 'Tasks') {
     if (!all_activities.data?.tasks) return []
     return sortByModified(all_activities.data.tasks)
+  } else if (title.value == 'Visits') {
+    if (!all_activities.data?.visits) return []
+    // latest visit first, planned ones included
+    return [...all_activities.data.visits].sort(
+      (a, b) => new Date(b.start) - new Date(a.start),
+    )
   } else if (title.value == 'Notes') {
     if (!all_activities.data?.notes) return []
     // pinned notes first, then newest; sort a copy so the source list isn't reordered
@@ -793,6 +819,7 @@ const activities = computed(() => {
     activity.icon = timelineIcon(activity.activity_type, activity.is_lead)
 
     if (
+      activity.activity_type == 'visit' ||
       activity.activity_type == 'incoming_call' ||
       activity.activity_type == 'outgoing_call' ||
       activity.activity_type == 'communication'
@@ -867,6 +894,8 @@ const emptyText = computed(() => {
     text = __('No Notes Found')
   } else if (title.value == 'Tasks') {
     text = __('No Tasks Found')
+  } else if (title.value == 'Visits') {
+    text = __('No Visits Found')
   } else if (title.value == 'Attachments') {
     text = __('No Attachments Found')
   } else if (title.value == 'WhatsApp') {
@@ -899,6 +928,10 @@ const emptyTextDescription = computed(() => {
     description = __(
       'Nothing to do at the moment. Start organizing by adding one here.',
     )
+  } else if (title.value == 'Visits') {
+    description = __(
+      'Plan a visit or meeting, or record one that took place, with its outcome.',
+    )
   } else if (title.value == 'Attachments') {
     description = __(
       'No files have been attached yet. Upload files to see them here.',
@@ -923,6 +956,8 @@ const emptyTextIcon = computed(() => {
     icon = NoteIcon
   } else if (title.value == 'Tasks') {
     icon = TaskIcon
+  } else if (title.value == 'Visits') {
+    icon = VisitIcon
   } else if (title.value == 'Attachments') {
     icon = AttachmentIcon
   } else if (title.value == 'WhatsApp') {
@@ -954,6 +989,9 @@ function timelineIcon(activity_type, is_lead) {
       break
     case 'note':
       icon = NoteIcon
+      break
+    case 'visit':
+      icon = VisitIcon
       break
     default:
       icon = DotIcon

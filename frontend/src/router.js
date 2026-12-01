@@ -104,6 +104,12 @@ const routes = [
     props: true,
   },
   {
+    alias: '/visits',
+    path: '/visits/view/:viewType?',
+    name: 'Visits',
+    component: () => import('@/pages/Visits.vue'),
+  },
+  {
     alias: '/call-logs',
     path: '/call-logs/view/:viewType?',
     name: 'Call Logs',
@@ -226,6 +232,7 @@ router.beforeEach(async (to, from, next) => {
       'Organizations',
       'Notes',
       'Tasks',
+      'Visits',
       'Call Logs',
       'Data Imports',
     ].includes(to.name) &&
@@ -245,6 +252,7 @@ router.beforeEach(async (to, from, next) => {
         Organizations: 'CRM Organization',
         Notes: 'FCRM Note',
         Tasks: 'CRM Task',
+        Visits: 'CRM Visit',
         'Call Logs': 'CRM Call Log',
         'Data Imports': 'Data Import',
       }

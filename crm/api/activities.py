@@ -12,6 +12,7 @@ from frappe.utils import get_datetime
 
 from crm.fcrm.doctype.crm_call_log.crm_call_log import parse_call_log
 from crm.fcrm.doctype.crm_fields_layout.crm_fields_layout import get_permlevel_access
+from crm.fcrm.doctype.crm_visit.crm_visit import get_linked_visits
 
 
 @frappe.whitelist()
@@ -48,6 +49,7 @@ def get_deal_activities(name: str):
 	notes = []
 	tasks = []
 	attachments = []
+	visits = []
 	creation_text = _("created this deal")
 
 	if lead:
@@ -55,7 +57,7 @@ def get_deal_activities(name: str):
 		# a user can have access to the deal but not the lead it came from, so
 		# skip the lead's history instead of failing the whole timeline
 		if frappe.has_permission("CRM Lead", "read", lead):
-			activities, calls, notes, tasks, attachments = get_lead_activities(lead)
+			activities, calls, notes, tasks, attachments, visits = get_lead_activities(lead)
 			activities = ungroup_note_activities(activities)
 
 	activities.append(
@@ -184,13 +186,14 @@ def get_deal_activities(name: str):
 	notes = notes + deal_notes
 	tasks = tasks + get_linked_tasks(name) + linked_calls.get("tasks", [])
 	attachments = attachments + get_attachments("CRM Deal", name)
+	visits = visits + get_linked_visits(name)
 	activities += get_note_activities(deal_notes, is_lead=False)
 
 	activities.sort(key=lambda x: x["creation"], reverse=True)
 	activities = handle_multiple_versions(activities)
 	activities = group_note_activities(activities)
 
-	return activities, calls, notes, tasks, attachments
+	return activities, calls, notes, tasks, attachments, visits
 
 
 def get_lead_activities(name: str):
@@ -330,13 +333,14 @@ def get_lead_activities(name: str):
 	notes = get_linked_notes(name) + get_linked_calls(name).get("notes", [])
 	tasks = get_linked_tasks(name) + get_linked_calls(name).get("tasks", [])
 	attachments = get_attachments("CRM Lead", name)
+	visits = get_linked_visits(name)
 	activities += get_note_activities(notes, is_lead=True)
 
 	activities.sort(key=lambda x: x["creation"], reverse=True)
 	activities = handle_multiple_versions(activities)
 	activities = group_note_activities(activities)
 
-	return activities, calls, notes, tasks, attachments
+	return activities, calls, notes, tasks, attachments, visits
 
 
 def get_readable_fields(doctype: str):

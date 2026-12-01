@@ -141,6 +141,7 @@ import EmailIcon from '@/components/Icons/EmailIcon.vue'
 import CommentIcon from '@/components/Icons/CommentIcon.vue'
 import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
 import TaskIcon from '@/components/Icons/TaskIcon.vue'
+import VisitIcon from '@/components/Icons/VisitIcon.vue'
 import NoteIcon from '@/components/Icons/NoteIcon.vue'
 import AttachmentIcon from '@/components/Icons/AttachmentIcon.vue'
 import WhatsAppIcon from '@/components/Icons/WhatsAppIcon.vue'
@@ -334,6 +335,12 @@ const tabs = computed(() => {
       value: 'tasks',
       label: __('Tasks'),
       iconLeft: TaskIcon,
+    },
+    {
+      name: 'Visits',
+      value: 'visits',
+      label: __('Visits'),
+      iconLeft: VisitIcon,
     },
     {
       name: 'Notes',

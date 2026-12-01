@@ -40,6 +40,13 @@
       @click="modalRef.showTask()"
     />
     <Button
+      v-else-if="title == 'Visits'"
+      variant="solid"
+      :label="__('New Visit')"
+      iconLeft="lucide-plus"
+      @click="modalRef.showVisit()"
+    />
+    <Button
       v-else-if="title == 'Attachments'"
       variant="solid"
       :label="__('Upload Attachment')"
@@ -82,6 +89,7 @@ import CommentIcon from '@/components/Icons/CommentIcon.vue'
 import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
 import NoteIcon from '@/components/Icons/NoteIcon.vue'
 import TaskIcon from '@/components/Icons/TaskIcon.vue'
+import VisitIcon from '@/components/Icons/VisitIcon.vue'
 import AttachmentIcon from '@/components/Icons/AttachmentIcon.vue'
 import WhatsAppIcon from '@/components/Icons/WhatsAppIcon.vue'
 import { globalStore } from '@/stores/global'
@@ -138,6 +146,11 @@ const defaultActions = computed(() => {
       icon: h(TaskIcon, { class: 'h-4 w-4' }),
       label: __('Task'),
       onClick: () => props.modalRef.showTask(),
+    },
+    {
+      icon: h(VisitIcon, { class: 'h-4 w-4' }),
+      label: __('Visit / Meeting'),
+      onClick: () => props.modalRef.showVisit(),
     },
     {
       icon: h(AttachmentIcon, { class: 'h-4 w-4' }),
