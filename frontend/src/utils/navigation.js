@@ -7,6 +7,7 @@ import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
 import TaskIcon from '@/components/Icons/TaskIcon.vue'
 import VisitIcon from '@/components/Icons/VisitIcon.vue'
 import LucideLayoutDashboard from '~icons/lucide/layout-dashboard'
+import LucideBarChart3 from '~icons/lucide/bar-chart-3'
 import router from '@/router'
 
 export const navigationItems = [
@@ -14,6 +15,12 @@ export const navigationItems = [
     label: 'Dashboard',
     icon: LucideLayoutDashboard,
     route: 'Dashboard',
+    desktopOnly: true,
+  },
+  {
+    label: 'Reports',
+    icon: LucideBarChart3,
+    route: 'Reports',
     desktopOnly: true,
   },
   { label: 'Leads', icon: LeadsIcon, route: 'Leads' },

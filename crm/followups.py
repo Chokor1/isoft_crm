@@ -20,6 +20,14 @@ from frappe import _
 from frappe.utils import add_to_date, cint, escape_html, format_datetime, get_datetime, now_datetime
 
 OPEN_TASK = ("not in", ["Done", "Canceled"])
+
+
+def _window(doctype: str, field: str, start, end, **filters) -> list:
+	"""Filters for `start <= field < end`. Frappe 13's "between" adds a whole day
+	to the end of a Datetime range, so it cannot express a 30-minute window."""
+	out = [[doctype, field, ">=", start], [doctype, field, "<", end]]
+	out += [[doctype, k, *(v if isinstance(v, (list, tuple)) else ("=", v))] for k, v in filters.items()]
+	return out
 TASK_DUE_SOON_MINUTES = 30
 VISIT_SOON_MINUTES = 60
 # a visit with no duration is taken to last an hour before its outcome is asked for
@@ -106,11 +114,14 @@ def send_reminders():
 def _tasks_due_soon(now):
 	tasks = frappe.get_all(
 		"CRM Task",
-		filters={
-			"status": OPEN_TASK,
-			"reminder_sent": 0,
-			"due_date": ["between", [now, add_to_date(now, minutes=TASK_DUE_SOON_MINUTES)]],
-		},
+		filters=_window(
+			"CRM Task",
+			"due_date",
+			now,
+			add_to_date(now, minutes=TASK_DUE_SOON_MINUTES),
+			status=OPEN_TASK,
+			reminder_sent=0,
+		),
 		fields=["name", "title", "due_date", "assigned_to", "owner", "reference_doctype", "reference_docname"],
 	)
 	for task in tasks:
@@ -163,11 +174,14 @@ VISIT_FIELDS = [
 def _visits_soon(now):
 	visits = frappe.get_all(
 		"CRM Visit",
-		filters={
-			"status": "Planned",
-			"reminder_sent": 0,
-			"start": ["between", [now, add_to_date(now, minutes=VISIT_SOON_MINUTES)]],
-		},
+		filters=_window(
+			"CRM Visit",
+			"start",
+			now,
+			add_to_date(now, minutes=VISIT_SOON_MINUTES),
+			status="Planned",
+			reminder_sent=0,
+		),
 		fields=VISIT_FIELDS,
 	)
 	for visit in visits:
@@ -284,14 +298,14 @@ def send_daily_digest():
 		add(t.assigned_to or t.owner, "overdue", (t.title, t.due_date))
 	for t in frappe.get_all(
 		"CRM Task",
-		filters={"status": OPEN_TASK, "due_date": ["between", [now, end_of_day]]},
+		filters=_window("CRM Task", "due_date", now, end_of_day, status=OPEN_TASK),
 		fields=["title", "due_date", "assigned_to", "owner"],
 		order_by="due_date asc",
 	):
 		add(t.assigned_to or t.owner, "today", (t.title, t.due_date))
 	for v in frappe.get_all(
 		"CRM Visit",
-		filters={"status": "Planned", "start": ["between", [now, end_of_day]]},
+		filters=_window("CRM Visit", "start", now, end_of_day, status="Planned"),
 		fields=["subject", "start", "salesperson"],
 		order_by="start asc",
 	):
