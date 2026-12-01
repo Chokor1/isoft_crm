@@ -40,6 +40,7 @@ def on_deal_validate(doc):
 		advance_stage(doc, RFQ_STAGE)
 	if not doc.is_new() and doc.has_value_changed("quote_due_date"):
 		doc.quote_due_reminder_sent = 0
+	on_support_change(doc)
 
 
 # ---------------------------------------------------------------------------
@@ -142,3 +143,78 @@ def validate_lost_to_competitor(doc):
 	if doc.competitor_price:
 		row.price = doc.competitor_price
 		row.currency = doc.currency
+
+
+# ---------------------------------------------------------------------------
+# management support
+# ---------------------------------------------------------------------------
+
+
+def support_recipients(deal) -> list:
+	"""Who hears about a support request: the configured list, else the deal
+	owner's manager in the Sales Hierarchy, else every enabled Sales Manager."""
+	import re
+
+	configured = frappe.db.get_single_value("FCRM Settings", "support_recipients") or ""
+	users = [u for u in re.split(r"[\s,;]+", configured) if u]
+	users = [u for u in users if frappe.db.get_value("User", u, "enabled")]
+	if users:
+		return users
+	owner = deal.deal_owner or deal.owner
+	if frappe.db.exists("DocType", "CRM Sales Hierarchy"):
+		manager = frappe.db.get_value("CRM Sales Hierarchy", {"user": owner}, "reports_to")
+		manager_user = manager and frappe.db.get_value("CRM Sales Hierarchy", manager, "user")
+		if manager_user and frappe.db.get_value("User", manager_user, "enabled"):
+			return [manager_user]
+	return frappe.db.sql_list(
+		"""select distinct u.name from `tabUser` u
+		join `tabHas Role` r on r.parent = u.name and r.parenttype = 'User'
+		where r.role = 'Sales Manager' and u.enabled = 1 and u.user_type = 'System User'
+		and u.name not in ('Administrator', 'Guest')"""
+	)
+
+
+def on_support_change(doc):
+	"""Called from CRMDeal.validate. Stamps the request and notifies."""
+	from frappe import _
+	from frappe.utils import now_datetime
+
+	from crm.followups import _line, notify
+
+	if not doc.support_needed:
+		return
+	if not (doc.support_request or "").strip():
+		frappe.throw(_("Describe the support the deal needs."), frappe.MandatoryError)
+	title = doc.organization or doc.lead_name or doc.name
+	newly = doc.is_new() or doc.has_value_changed("support_needed")
+	if newly:
+		doc.support_status = "Requested"
+		doc.support_requested_by = frappe.session.user
+		doc.support_requested_on = now_datetime()
+		doc.support_response = None
+		recipients = [u for u in support_recipients(doc) if u != frappe.session.user]
+		for user in recipients:
+			notify(
+				user,
+				_line(_("Support requested:"), title, doc.support_request or ""),
+				"CRM Deal",
+				doc.name,
+				"CRM Deal",
+				doc.name,
+				notification_type="Support",
+				from_user=frappe.session.user,
+			)
+		return
+	answered = doc.has_value_changed("support_status") or doc.has_value_changed("support_response")
+	requester = doc.support_requested_by or doc.deal_owner
+	if answered and requester and requester != frappe.session.user:
+		notify(
+			requester,
+			_line(_("Support {0}:").format(_(doc.support_status).lower()), title, doc.support_response or ""),
+			"CRM Deal",
+			doc.name,
+			"CRM Deal",
+			doc.name,
+			notification_type="Support",
+			from_user=frappe.session.user,
+		)

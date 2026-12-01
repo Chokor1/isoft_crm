@@ -147,6 +147,28 @@
           />
         </div>
       </div>
+      <div class="h-px border-t mx-2 border-outline-gray-modals" />
+      <div class="flex flex-col gap-2 py-3 px-2">
+        <div class="flex flex-col">
+          <div class="text-p-base font-medium text-ink-gray-7 truncate">
+            {{ __('Management support recipients') }}
+          </div>
+          <div class="text-p-sm text-ink-gray-5">
+            {{
+              __(
+                'Emails of the users notified when a deal asks for management support, one per line. Leave empty to notify the deal owner’s manager in the Sales Hierarchy, or else every Sales Manager.',
+              )
+            }}
+          </div>
+        </div>
+        <FormControl
+          v-model="settings.doc.support_recipients"
+          type="textarea"
+          :rows="3"
+          :placeholder="__('manager@example.com')"
+          @blur="save()"
+        />
+      </div>
     </div>
   </div>
 </template>

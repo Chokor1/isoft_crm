@@ -15,6 +15,7 @@
   "auto_mark_replied_on_response",
   "auto_reopen_on_new_communication",
   "email_follow_up_reminders",
+  "support_recipients",
   "activity_timeline_section",
   "crm_timeline_timestamp_format",
   "crm_timeline_sort_order",
@@ -192,12 +193,18 @@
    "fieldtype": "Check",
    "label": "Email follow-up reminders",
    "description": "Each morning, email every salesperson their overdue tasks, tasks due today, today's visits and visits still without an outcome. In-app reminders are always on."
+  },
+  {
+   "fieldname": "support_recipients",
+   "fieldtype": "Small Text",
+   "label": "Management support recipients",
+   "description": "Emails of the users notified when a deal asks for management support, one per line. Empty: the deal owner's manager in the Sales Hierarchy, or else every Sales Manager."
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-01 12:00:00.000000",
+ "modified": "2026-12-01 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "FCRM Settings",

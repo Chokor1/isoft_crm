@@ -44,3 +44,4 @@ crm.patches.v1_0.add_crm_visit
 crm.patches.v1_0.add_follow_up_reminders
 crm.patches.v1_0.add_rfq_and_quotation_tracking
 crm.patches.v1_0.add_competitors
+crm.patches.v1_0.add_management_support

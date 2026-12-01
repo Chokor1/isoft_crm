@@ -22,6 +22,13 @@
         :website="doc.website"
         @done="onEnriched"
       />
+      <Badge
+        v-if="doc.support_needed && doc.support_status !== 'Resolved'"
+        :label="__('Support: {0}', [__(doc.support_status)])"
+        theme="orange"
+        variant="subtle"
+        size="lg"
+      />
       <AssignTo v-model="assignees.data" doctype="CRM Deal" :docname="dealId" />
       <Dropdown v-if="doc && document.statuses" :options="statuses" align="end">
         <template #default="{ open }">
