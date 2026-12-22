@@ -135,7 +135,7 @@ async function sendInvites() {
   try {
     const groups = groupInvitesByRole(filledRows.value)
     for (const [role, emails] of Object.entries(groups)) {
-      await call('crm.api.invite_by_email', { emails: emails.join(','), role })
+      await call('isoft_crm.api.invite_by_email', { emails: emails.join(','), role })
     }
     completeStep('invite_your_team')
     capture('user_invited')

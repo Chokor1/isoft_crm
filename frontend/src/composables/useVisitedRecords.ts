@@ -12,7 +12,7 @@ export function useVisitedRecords(doctype: string) {
 
   function markVisited(name?: string) {
     if (!name) return
-    call('crm.api.doc.add_seen', { doctype, name })
+    call('isoft_crm.api.doc.add_seen', { doctype, name })
   }
 
   return { isVisited, markVisited }

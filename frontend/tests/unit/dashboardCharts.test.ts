@@ -6,7 +6,7 @@ import {
   toNumberCardProps,
 } from '@/utils/dashboardCharts'
 
-// Shapes below mirror what crm/api/dashboard.py resolvers return.
+// Shapes below mirror what isoft_crm/api/dashboard.py resolvers return.
 const salesTrend = {
   data: [{ date: '2026-09-01', leads: 2, deals: 1, won_deals: 0 }],
   title: 'Sales trend',

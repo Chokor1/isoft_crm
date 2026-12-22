@@ -41,7 +41,7 @@ export function useContactFields(contact: ContactDocument) {
   }
 
   async function setAsPrimary(field: string, value: string) {
-    const updated = await call('crm.api.contact.set_as_primary', {
+    const updated = await call('isoft_crm.api.contact.set_as_primary', {
       contact: contact.doc.name,
       field,
       value,
@@ -56,7 +56,7 @@ export function useContactFields(contact: ContactDocument) {
 
   async function createNew(field: string, value: string) {
     if (!value) return false
-    const created = await call('crm.api.contact.create_new', {
+    const created = await call('isoft_crm.api.contact.create_new', {
       contact: contact.doc.name,
       field,
       value,

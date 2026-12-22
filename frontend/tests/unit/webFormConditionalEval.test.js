@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 const html = readFileSync(
   join(
     dirname(fileURLToPath(import.meta.url)),
-    '../../../crm/www/crm_form.html',
+    '../../../isoft_crm/www/crm_form.html',
   ),
   'utf8',
 )

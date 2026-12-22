@@ -1,9 +1,9 @@
 [project]
-name = "crm"
+name = "isoft_crm"
 authors = [
     { name = "Frappe Technologies Pvt. Ltd.", email = "shariq@frappe.io"}
 ]
-description = "Kick-ass Open Source CRM"
+description = "ISOFT CRM - Frappe CRM ported to Frappe 13 / ERPNext 13"
 requires-python = ">=3.8"
 readme = "README.md"
 dynamic = ["version"]
@@ -35,8 +35,8 @@ frappe = ">=13.0.0,<14.0.0"
 
 [tool.bench.assets]
 build_dir = "./frontend"
-out_dir = "../crm/public/frontend"
-index_html_path = "../crm/www/crm.html"
+out_dir = "../isoft_crm/public/frontend"
+index_html_path = "../isoft_crm/www/crm.html"
 
 [tool.ruff]
 line-length = 110
@@ -83,5 +83,5 @@ docstring-code-format = true
 
 [project.urls]
 Homepage = "https://frappe.io/crm"
-Repository = "https://github.com/frappe/crm.git"
+Repository = "https://github.com/Chokor1/isoft_crm.git"
 "Bug Reports" = "https://github.com/frappe/crm/issues"

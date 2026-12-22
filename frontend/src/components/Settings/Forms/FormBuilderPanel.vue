@@ -840,7 +840,7 @@ async function ensureGuestSelect(doctype) {
   if (!doctype || doctype in guestSelect) return
   guestSelect[doctype] = true
   try {
-    const res = await call('crm.api.form.link_field_guest_access', { doctype })
+    const res = await call('isoft_crm.api.form.link_field_guest_access', { doctype })
     guestSelect[doctype] = !!res?.guest_can_select
   } catch {
     guestSelect[doctype] = true
@@ -851,7 +851,7 @@ async function grantGuestSelect(doctype) {
   if (!doctype || grantingSelect[doctype]) return
   grantingSelect[doctype] = true
   try {
-    const res = await call('crm.api.form.grant_guest_link_access', { doctype })
+    const res = await call('isoft_crm.api.form.grant_guest_link_access', { doctype })
     guestSelect[doctype] = !!res?.guest_can_select
     if (guestSelect[doctype]) {
       // records are now guest-visible — refresh the preview dropdown
@@ -991,7 +991,7 @@ const publicUrl = computed(
 const embeddingDomains = computed(() =>
   (form.allowed_embedding_domains || '').split(/\s+/).filter(Boolean),
 )
-// mirror the server's ALLOWED_EMBEDDING_DOMAIN_RE (crm/www/crm_form.py): bare host,
+// mirror the server's ALLOWED_EMBEDDING_DOMAIN_RE (isoft_crm/www/crm_form.py): bare host,
 // optional scheme/port, optional leading "*." wildcard. Anything else is dropped
 // from the CSP header server-side, so flag it here instead of failing silently.
 const EMBEDDING_DOMAIN_RE =
@@ -1251,7 +1251,7 @@ function addBreak(fieldtype) {
 
 // load
 createResource({
-  url: 'crm.api.form.get_form_config',
+  url: 'isoft_crm.api.form.get_form_config',
   params: { name: props.name },
   auto: true,
   onSuccess: (doc) => {
@@ -1301,7 +1301,7 @@ createResource({
 })
 
 const availableFields = createResource({
-  url: 'crm.api.form.get_form_fields',
+  url: 'isoft_crm.api.form.get_form_fields',
   makeParams: () => ({ document_type: form.document_type }),
 })
 
@@ -1365,7 +1365,7 @@ const doctypeModel = computed({
 
 async function requestDoctypeChange(newDt) {
   if (!newDt || newDt === form.document_type) return
-  const fields = await call('crm.api.form.get_form_fields', {
+  const fields = await call('isoft_crm.api.form.get_form_fields', {
     document_type: newDt,
   })
   const valid = new Set((fields || []).map((f) => f.fieldname))
@@ -1422,7 +1422,7 @@ async function commitDoctype(newDt, valid) {
   // rebuild hidden fields for the new doctype: its system-hidden fields (Status,
   // with the right options + default), plus any hidden fillable-mandatory field
   // that's still mandatory here (keeping the author's default)
-  const newHidden = await call('crm.api.form.get_hidden_seed', {
+  const newHidden = await call('isoft_crm.api.form.get_hidden_seed', {
     document_type: newDt,
   })
   const stillMandatory = hiddenFields.value.filter(
@@ -1475,7 +1475,7 @@ async function save({ silent = false } = {}) {
   // normalise from the model so every section break (incl. the first) persists
   form.fields = flattenModel()
   try {
-    const doc = await call('crm.api.form.save_form', {
+    const doc = await call('isoft_crm.api.form.save_form', {
       name: form.name,
       form: {
         title: form.title,

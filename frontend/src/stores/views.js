@@ -16,7 +16,7 @@ export const viewsStore = defineStore('crm-views', (doctype) => {
 
   // Views
   const views = createResource({
-    url: 'crm.api.views.get_views',
+    url: 'isoft_crm.api.views.get_views',
     params: { doctype: doctype || '' },
     cache: 'crm-views',
     initialData: [],

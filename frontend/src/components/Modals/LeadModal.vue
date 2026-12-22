@@ -86,7 +86,7 @@ const { capture } = useTelemetry()
 const leadStatuses = computed(() => statusOptions('lead'))
 
 const tabs = createResource({
-  url: 'crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_fields_layout',
+  url: 'isoft_crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_fields_layout',
   cache: ['QuickEntry', 'CRM Lead'],
   params: { doctype: 'CRM Lead', type: 'Quick Entry' },
   auto: true,
@@ -188,7 +188,7 @@ async function createNewLead() {
 let autoOwner = null
 function applyAccountOwner(organization) {
   if (!organization) return
-  call('crm.integrations.erpnext.customer_sync.get_account_owner', {
+  call('isoft_crm.integrations.erpnext.customer_sync.get_account_owner', {
     organization,
   })
     .then((owner) => {

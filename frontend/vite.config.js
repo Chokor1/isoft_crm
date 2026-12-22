@@ -91,7 +91,7 @@ export default defineConfig(() => {
       // its esbuild helper breaks Vite 8's dependency scan
       codeLanguages: false,
       buildConfig: {
-        indexHtmlPath: '../crm/www/crm.html',
+        indexHtmlPath: '../isoft_crm/www/crm.html',
         emptyOutDir: true,
         sourcemap: true,
       },

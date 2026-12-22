@@ -196,7 +196,7 @@ function deskApp() {
 
 function crmSiblingApps(data) {
   return data
-    .filter((app) => app.name !== 'crm')
+    .filter((app) => app.name !== 'isoft_crm')
     .map((app) => ({
       name: app.name,
       logo: app.logo,

@@ -97,7 +97,7 @@ const pinnedText = computed(() => {
 })
 
 async function togglePin(note) {
-  await call('crm.fcrm.doctype.fcrm_note.fcrm_note.set_pinned', {
+  await call('isoft_crm.fcrm.doctype.fcrm_note.fcrm_note.set_pinned', {
     name: note.name,
     pinned: !note.pinned,
   })

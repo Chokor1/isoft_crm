@@ -23,7 +23,7 @@ const nameQuickFilterField = (doctype: string): FilterField => ({
 
 /**
  * Derive a doctype's default Quick Filter fields from its Meta — the Quick Filter
- * analog of `getFilterableFields`. A pure port of `crm.api.doc.get_quick_filters`'
+ * analog of `getFilterableFields`. A pure port of `isoft_crm.api.doc.get_quick_filters`'
  * default branch: the fields flagged `in_standard_filter`, mapped to the same
  * `FilterField` shape the controls consume. The `name` standard field is prepended
  * so every doctype surfaces a Name quick filter first (it backs an `equals` pick

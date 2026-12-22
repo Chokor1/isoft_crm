@@ -116,7 +116,7 @@ watch(
   { flush: 'post' },
 )
 
-// Mirrors MAX_PAGES_LIMIT in crm/domain_enrichment/config.py; the controller
+// Mirrors MAX_PAGES_LIMIT in isoft_crm/domain_enrichment/config.py; the controller
 // rejects values outside 1..20.
 const MAX_PAGES_LIMIT = 20
 

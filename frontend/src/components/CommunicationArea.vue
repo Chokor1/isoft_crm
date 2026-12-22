@@ -215,7 +215,7 @@ watch(subject, (value, oldValue) => {
 })
 
 const signature = createResource({
-  url: 'crm.api.get_user_signature',
+  url: 'isoft_crm.api.get_user_signature',
   cache: 'user-email-signature',
   auto: true,
 })
@@ -300,7 +300,7 @@ async function sendComment() {
     ? attachments.value.map((x) => x.name)
     : []
 
-  let comment = await call('crm.api.comment.add_comment', {
+  let comment = await call('isoft_crm.api.comment.add_comment', {
     reference_doctype: props.doctype,
     reference_name: doc.value.name,
     content: newComment.value,

@@ -473,11 +473,11 @@ async function reconcileOnboarding(currentSteps) {
 }
 
 async function getFirstLead() {
-  return await getFirstRecord('firstLead', 'crm.api.onboarding.get_first_lead')
+  return await getFirstRecord('firstLead', 'isoft_crm.api.onboarding.get_first_lead')
 }
 
 async function getFirstDeal() {
-  return await getFirstRecord('firstDeal', 'crm.api.onboarding.get_first_deal')
+  return await getFirstRecord('firstDeal', 'isoft_crm.api.onboarding.get_first_deal')
 }
 
 // the cached id may point to a record that was deleted (or a lead that was
@@ -548,7 +548,7 @@ const steps = reactive([
       currentStep.value = {
         title: __('Convert lead to deal'),
         buttonLabel: __('Convert'),
-        videoURL: '/assets/crm/videos/convertToDeal.mov',
+        videoURL: '/assets/isoft_crm/videos/convertToDeal.mov',
         onClick: async () => {
           showIntermediateModal.value = false
           currentStep.value = {}
@@ -688,7 +688,7 @@ const articles = ref([
     ],
   },
   {
-    title: __('Frappe CRM mobile'),
+    title: __('ISOFT CRM mobile'),
     opened: false,
     subArticles: [
       { name: 'mobile-app-installation', title: __('Mobile App Installation') },

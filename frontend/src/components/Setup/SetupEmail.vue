@@ -221,7 +221,7 @@ const selected = computed(() =>
 )
 
 const account = createResource({
-  url: 'crm.api.settings.create_email_account',
+  url: 'isoft_crm.api.settings.create_email_account',
   onSuccess() {
     toast.success(__('Email account connected'))
     completeStep('connect_your_email')

@@ -193,7 +193,7 @@ const range = computed(() => {
 })
 
 const report = createResource({
-  url: 'crm.api.reports.get_sales_report',
+  url: 'isoft_crm.api.reports.get_sales_report',
   makeParams: () => ({
     from_date: range.value[0],
     to_date: range.value[1],

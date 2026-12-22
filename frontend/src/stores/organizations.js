@@ -6,7 +6,7 @@ export const organizationsStore = defineStore('crm-organizations', () => {
   let organizationsByName = reactive({})
 
   const organizations = createResource({
-    url: 'crm.api.session.get_organizations',
+    url: 'isoft_crm.api.session.get_organizations',
     cache: 'organizations',
     initialData: [],
     auto: true,

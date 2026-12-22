@@ -163,7 +163,7 @@ function sendNow() {
     __('Send now'),
     () =>
       run(
-        'crm.api.email.send_scheduled_email_now',
+        'isoft_crm.api.email.send_scheduled_email_now',
         __('Email sent'),
         __('Failed to send email'),
       ),
@@ -177,7 +177,7 @@ async function edit() {
     return
   }
   const draft = await run(
-    'crm.api.email.cancel_scheduled_email',
+    'isoft_crm.api.email.cancel_scheduled_email',
     __('Moved to the composer. Schedule it again when ready.'),
     __('Failed to edit scheduled email'),
   )
@@ -191,7 +191,7 @@ function deleteScheduled() {
     __('Delete'),
     () =>
       run(
-        'crm.api.email.cancel_scheduled_email',
+        'isoft_crm.api.email.cancel_scheduled_email',
         __('Scheduled email deleted'),
         __('Failed to delete scheduled email'),
       ),

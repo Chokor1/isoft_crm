@@ -194,7 +194,7 @@ async function fetchRecords(query, context) {
   const currentRequest = ++context.state.requestId
   const recent = readRecent(context.user)
   try {
-    const data = await call('crm.api.command_palette.search', {
+    const data = await call('isoft_crm.api.command_palette.search', {
       query,
       recent_names: JSON.stringify(recentNamesByDoctype(recent)),
     })

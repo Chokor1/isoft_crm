@@ -8,7 +8,7 @@ const cacheKey = (doctype, docname) => ['enrichedFields', doctype, docname]
 // as returned by api.get_enriched_fields.
 export function useEnrichedFields(doctype, docname) {
   return createResource({
-    url: 'crm.domain_enrichment.api.get_enriched_fields',
+    url: 'isoft_crm.domain_enrichment.api.get_enriched_fields',
     cache: cacheKey(doctype, docname),
     params: { reference_doctype: doctype, reference_name: docname },
     auto: true,

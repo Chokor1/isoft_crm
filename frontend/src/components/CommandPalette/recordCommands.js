@@ -83,7 +83,7 @@ function addAssignee(context, user) {
 }
 
 function removeAssignee(context, user) {
-  return call('crm.api.doc.remove_assignments', {
+  return call('isoft_crm.api.doc.remove_assignments', {
     doctype: context.doctype,
     name: context.docname,
     assignees: [user],

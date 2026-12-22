@@ -137,7 +137,7 @@ function handleSelect(service) {
 }
 
 const addEmailRes = createResource({
-  url: 'crm.api.settings.create_email_account',
+  url: 'isoft_crm.api.settings.create_email_account',
   makeParams: (val) => {
     return {
       ...val,

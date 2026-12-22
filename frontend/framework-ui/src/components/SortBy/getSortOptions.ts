@@ -17,7 +17,7 @@ const NO_VALUE_FIELDS = new Set([
 ]);
 
 /** Standard fields every doctype can be sorted on, appended after the meta
- *  fields (matches `crm.api.doc.sort_options`). */
+ *  fields (matches `isoft_crm.api.doc.sort_options`). */
 const STANDARD_FIELDS: ReadonlyArray<{ label: string; fieldname: string }> = [
   { label: "Name", fieldname: "name" },
   { label: "Created On", fieldname: "creation" },
@@ -34,7 +34,7 @@ const toOption = (label: string, fieldname: string): SortOption => ({
 
 /**
  * Derive a doctype's sortable Field Options from its Meta fields, client-side.
- * A pure port of `crm.api.doc.sort_options`: drop no-value fieldtypes, keep only
+ * A pure port of `isoft_crm.api.doc.sort_options`: drop no-value fieldtypes, keep only
  * fields with both a label and fieldname, then append the standard fields.
  */
 export function getSortOptions(fields: RawMetaField[]): SortOption[] {

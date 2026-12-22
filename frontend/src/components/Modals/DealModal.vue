@@ -113,7 +113,7 @@ const chooseExistingOrganization = ref(false)
 const { capture } = useTelemetry()
 
 const tabs = createResource({
-  url: 'crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_fields_layout',
+  url: 'isoft_crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_fields_layout',
   cache: ['QuickEntry', 'CRM Deal'],
   params: { doctype: 'CRM Deal', type: 'Quick Entry' },
   auto: true,
@@ -179,7 +179,7 @@ const dealStatuses = computed(() => statusOptions('deal'))
 let autoOwner = null
 function applyAccountOwner(organization) {
   if (!organization) return
-  call('crm.integrations.erpnext.customer_sync.get_account_owner', {
+  call('isoft_crm.integrations.erpnext.customer_sync.get_account_owner', {
     organization,
   })
     .then((owner) => {
@@ -212,7 +212,7 @@ async function createDeal() {
   await triggerOnBeforeCreate?.()
 
   createResource({
-    url: 'crm.fcrm.doctype.crm_deal.crm_deal.create_deal',
+    url: 'isoft_crm.fcrm.doctype.crm_deal.crm_deal.create_deal',
     params: { doc: deal.doc },
     auto: true,
     validate() {

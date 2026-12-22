@@ -150,7 +150,7 @@ const allowTakePhoto = ref(
 )
 
 const uploaderDefaults = useCall({
-  url: '/api/v2/method/crm.api.get_file_uploader_defaults',
+  url: '/api/v2/method/isoft_crm.api.get_file_uploader_defaults',
   params: { doctype: props.doctype },
   cacheKey: ['file_uploader_defaults', props.doctype],
 })

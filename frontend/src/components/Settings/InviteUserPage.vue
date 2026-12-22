@@ -173,7 +173,7 @@ const roleMap = {
 }
 
 const inviteByEmail = createResource({
-  url: 'crm.api.invite_by_email',
+  url: 'isoft_crm.api.invite_by_email',
   makeParams() {
     return {
       emails: convertArrayToString(invitees.value),

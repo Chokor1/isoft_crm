@@ -1,0 +1,7 @@
+from __future__ import annotations
+
+from isoft_crm.install import add_email_account_custom_field
+
+
+def execute():
+	add_email_account_custom_field()

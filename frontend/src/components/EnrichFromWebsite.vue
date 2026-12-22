@@ -212,7 +212,7 @@ function afterChange() {
 
 async function loadStatus() {
   try {
-    return await call('crm.domain_enrichment.api.get_status', {
+    return await call('isoft_crm.domain_enrichment.api.get_status', {
       reference_doctype: props.doctype,
       reference_name: props.docname,
     })
@@ -277,7 +277,7 @@ async function enrich() {
   let enriched
   checking = true
   try {
-    enriched = await call('crm.domain_enrichment.api.get_enriched_fields', {
+    enriched = await call('isoft_crm.domain_enrichment.api.get_enriched_fields', {
       reference_doctype: props.doctype,
       reference_name: props.docname,
     })
@@ -326,7 +326,7 @@ async function start() {
 
   enqueuing = true
   try {
-    const { queued } = await call('crm.domain_enrichment.api.enrich', {
+    const { queued } = await call('isoft_crm.domain_enrichment.api.enrich', {
       reference_doctype: props.doctype,
       reference_name: props.docname,
     })
@@ -396,7 +396,7 @@ async function undo() {
   document.enriching = true
   try {
     const { reverted = [], skipped = [] } = await call(
-      'crm.domain_enrichment.api.undo',
+      'isoft_crm.domain_enrichment.api.undo',
       { reference_doctype: props.doctype, reference_name: props.docname },
     )
     if (!reverted.length) {

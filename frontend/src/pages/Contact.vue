@@ -339,7 +339,7 @@ const tabs = [
 ]
 
 const deals = createResource({
-  url: 'crm.api.contact.get_linked_deals',
+  url: 'isoft_crm.api.contact.get_linked_deals',
   cache: ['deals', props.contactId],
   params: { contact: props.contactId },
   auto: true,
@@ -352,7 +352,7 @@ const rows = computed(() => {
 })
 
 const sections = createResource({
-  url: 'crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_sidepanel_sections',
+  url: 'isoft_crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_sidepanel_sections',
   cache: ['sidePanelSections', 'Contact'],
   params: { doctype: 'Contact' },
   auto: true,

@@ -349,7 +349,7 @@ watch(
     checkingRecipients.value = true
     // Fail open: frappe drops unsubscribed recipients on its own, so a failed
     // check should not stop every email from being sent.
-    const unsubscribed = await call('crm.api.get_unsubscribed_emails', {
+    const unsubscribed = await call('isoft_crm.api.get_unsubscribed_emails', {
       emails,
       doctype: props.doctype,
       name,

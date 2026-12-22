@@ -9,8 +9,8 @@ ignore_keywords = ["WIP", "[skip review]"]
 ignore_patterns = [
 	"yarn.lock",
 	"**/yarn.lock",
-	"crm/locale/*.po",
-	"crm/locale/*.pot",
+	"isoft_crm/locale/*.po",
+	"isoft_crm/locale/*.pot",
 	"**/*.min.js",
 	"**/*.min.css",
 ]

@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=/assets/crm/frontend/ && yarn copy-html-entry",
-    "copy-html-entry": "cp ../crm/public/frontend/index.html ../crm/www/crm.html",
+    "build": "vite build --base=/assets/isoft_crm/frontend/ && yarn copy-html-entry",
+    "copy-html-entry": "cp ../isoft_crm/public/frontend/index.html ../isoft_crm/www/crm.html",
     "serve": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",

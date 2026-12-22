@@ -178,7 +178,7 @@ const targetOptions = [
 const docLabel = (dt) => targetOptions.find((o) => o.value === dt)?.label || dt
 
 const forms = createResource({
-  url: 'crm.api.form.list_forms',
+  url: 'isoft_crm.api.form.list_forms',
   auto: true,
 })
 
@@ -226,7 +226,7 @@ async function createForm() {
   }
   creating.value = true
   try {
-    const doc = await call('crm.api.form.save_form', {
+    const doc = await call('isoft_crm.api.form.save_form', {
       name: null,
       form: { title: draft.title, route, document_type: draft.document_type },
     })
@@ -245,7 +245,7 @@ async function createForm() {
 
 async function togglePublished(form, value) {
   try {
-    await call('crm.api.form.set_published', {
+    await call('isoft_crm.api.form.set_published', {
       name: form.name,
       published: value ? 1 : 0,
     })
@@ -263,7 +263,7 @@ function copyLink(form) {
 }
 
 async function deleteForm(form) {
-  await call('crm.api.form.delete_form', { name: form.name })
+  await call('isoft_crm.api.form.delete_form', { name: form.name })
   forms.reload()
   toast.success(__('Form deleted'))
 }

@@ -6,7 +6,7 @@
 
   Field Options come from the doctype's Meta (`useDoctypeMeta` → `getFilterableFields`),
   and the per-fieldtype operator table from `getOperators` — both pure ports of CRM's
-  `crm.api.doc.get_filterable_fields` + `getOperators` (ADR-0001, ADR-0003).
+  `isoft_crm.api.doc.get_filterable_fields` + `getOperators` (ADR-0001, ADR-0003).
 
   The value inputs are the shared `Fields` module's components (ADR-0004), not CRM's
   bespoke Link/Duration/Rating trio. Which control a condition gets — the

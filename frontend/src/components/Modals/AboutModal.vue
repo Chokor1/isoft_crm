@@ -6,7 +6,7 @@
           <div class="flex flex-col items-center">
             <CRMLogo class="mb-3 size-12" />
             <Dialog.Title as-child>
-              <h3 class="text-2xl-semibold text-ink-gray-9">Frappe CRM</h3>
+              <h3 class="text-2xl-semibold text-ink-gray-9">ISOFT CRM</h3>
             </Dialog.Title>
           </div>
         </div>

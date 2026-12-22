@@ -30,7 +30,7 @@ branch_name="pot_${BASE_BRANCH}_${isodate}"
 git checkout -b "${branch_name}"
 
 echo "Commiting changes..."
-git add crm/locale/main.pot
+git add isoft_crm/locale/main.pot
 git commit -m "chore: update POT file"
 
 gh auth setup-git

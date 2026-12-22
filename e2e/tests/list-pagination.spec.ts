@@ -3,7 +3,7 @@ import { LeadsPage } from '../pages'
 import { cleanupE2ERecords, seedLead } from '../helpers'
 
 const DEFAULT_PAGE_LENGTH = 20
-const GET_DATA = 'crm.api.doc.get_data'
+const GET_DATA = 'isoft_crm.api.doc.get_data'
 
 interface GetDataPayload {
 	page_length: number | null

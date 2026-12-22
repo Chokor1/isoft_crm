@@ -1,5 +1,5 @@
-"""Frappe 13 port: convert crm/locale/*.po (gettext, Frappe 15+) into
-crm/translations/*.csv, the translation format Frappe 13 loads.
+"""Frappe 13 port: convert isoft_crm/locale/*.po (gettext, Frappe 15+) into
+isoft_crm/translations/*.csv, the translation format Frappe 13 loads.
 
 Run from the app root after updating the .po files:
     ../../env/bin/python scripts/po_to_csv.py
@@ -11,10 +11,10 @@ import os
 from babel.messages.pofile import read_po
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-out_dir = os.path.join(ROOT, "crm", "translations")
+out_dir = os.path.join(ROOT, "isoft_crm", "translations")
 os.makedirs(out_dir, exist_ok=True)
 
-for po_path in sorted(glob.glob(os.path.join(ROOT, "crm", "locale", "*.po"))):
+for po_path in sorted(glob.glob(os.path.join(ROOT, "isoft_crm", "locale", "*.po"))):
 	lang = os.path.basename(po_path)[:-3].replace("_", "-")
 	with open(po_path, "rb") as f:
 		catalog = read_po(f)

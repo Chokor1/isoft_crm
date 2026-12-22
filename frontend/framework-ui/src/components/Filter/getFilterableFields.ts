@@ -2,7 +2,7 @@ import type { RawMetaField } from "../FormLayout/types";
 import type { FilterField, FilterFieldDeclaration } from "./types";
 
 /** Fieldtypes a doctype can be filtered on. A port of the `allowed_fieldtypes`
- *  whitelist in CRM's `crm.api.doc.get_filterable_fields`. */
+ *  whitelist in CRM's `isoft_crm.api.doc.get_filterable_fields`. */
 const FILTERABLE_FIELDTYPES = new Set([
   "Autocomplete",
   "Check",
@@ -60,7 +60,7 @@ const toFilterField = (
 
 /**
  * Derive a doctype's filterable Field Options from its Meta fields, client-side.
- * A pure port of `crm.api.doc.get_filterable_fields`: prepend the standard
+ * A pure port of `isoft_crm.api.doc.get_filterable_fields`: prepend the standard
  * fields, keep only filterable fieldtypes, and stamp `label`/`value`/`fieldname`
  * onto each. The server's per-controller `restricted_fields` hook has no
  * client-side equivalent and is not applied here.
