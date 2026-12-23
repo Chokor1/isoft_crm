@@ -106,7 +106,11 @@ website_route_rules = [
 # ------------
 
 # Frappe 13 port: request adapter + stand-ins for core endpoints missing in v13
-before_request = ["isoft_crm.frappe13_api.before_request"]
+before_request = [
+	"isoft_crm.frappe13_api.before_request",
+	# users whose module access is the CRM alone land on /crm instead of the desk
+	"isoft_crm.crm_only.before_request",
+]
 
 from isoft_crm.frappe13_api import METHOD_OVERRIDES as _FRAPPE13_METHOD_OVERRIDES
 

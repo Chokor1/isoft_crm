@@ -21,6 +21,8 @@ def create_customer(customer_data: dict) -> str | None:
 		"Customer", {"customer_name": customer_data.get("customer_name")}
 	)
 	if not customer_name:
+		customer_name = _customer_for_tax_id(customer_data)
+	if not customer_name:
 		meta = frappe.get_meta("Customer")
 		values = {
 			key: value
@@ -43,6 +45,44 @@ def create_customer(customer_data: dict) -> str | None:
 		_link("Address", address.get("name"), customer_name)
 
 	return customer_name
+
+
+def _customer_for_tax_id(customer_data: dict) -> str | None:
+	"""Apply the site's "one Customer per Tax ID" rule before inserting.
+
+	With Accounts Settings > Unique Tax ID on, ERPNext refuses a second Customer
+	with the same Tax ID. So a deal whose organization carries the Tax ID of an
+	existing Customer belongs to that Customer, and an organization without a Tax
+	ID is asked for one instead of failing on the form's default value.
+	"""
+	from frappe import _
+
+	if not frappe.db.get_single_value("Accounts Settings", "unique_tax_id"):
+		return None
+	field = frappe.get_meta("Customer").get_field("tax_id")
+	if not field:
+		return None
+
+	exempt = frappe.db.get_single_value("Accounts Settings", "skip_default_tax_id")
+	tax_id = (customer_data.get("tax_id") or "").strip()
+	if tax_id:
+		if tax_id == exempt:
+			return None
+		return frappe.db.get_value("Customer", {"tax_id": tax_id}, "name")
+
+	default = (field.default or "").strip()
+	blocked = (default and default != exempt and frappe.db.exists("Customer", {"tax_id": default})) or (
+		not default and field.reqd
+	)
+	if blocked:
+		frappe.throw(
+			_(
+				"Add the Tax ID (NIF) of {0} before creating a quotation. "
+				"ERPNext needs a Tax ID that no other customer uses to create the customer."
+			).format(frappe.bold(customer_data.get("customer_name") or _("this organization"))),
+			title=_("Tax ID needed"),
+		)
+	return None
 
 
 def _load(value):
