@@ -7,8 +7,10 @@ import frappe
 from frappe import _, get_installed_apps
 from frappe.integrations.frappe_providers.frappecloud_billing import is_fc_site
 from frappe.translate import get_messages_for_boot, get_translated_doctypes
-from frappe.utils import cint, get_system_timezone
+from frappe.utils import cint
 from frappe.utils.telemetry import capture
+
+from isoft_crm.utils.system_timezone import get_system_timezone
 
 from isoft_crm.automation.events import HAS_AUTOMATION_ENGINE
 

@@ -8,7 +8,9 @@ except ImportError:  # Python 3.8
 import frappe
 from frappe.exceptions import ValidationError
 from frappe.integrations.utils import make_get_request
-from frappe.utils import get_datetime, get_system_timezone, now_datetime
+from frappe.utils import get_datetime, now_datetime
+
+from isoft_crm.utils.system_timezone import get_system_timezone
 
 FB_GRAPH_API_BASE = "https://graph.facebook.com"
 FB_GRAPH_API_VERSION = "v23.0"

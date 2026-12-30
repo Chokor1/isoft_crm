@@ -7,6 +7,7 @@ from frappe import _
 from twilio.twiml.voice_response import VoiceResponse
 from werkzeug.wrappers import Response
 
+from isoft_crm.utils.system_timezone import get_system_timezone
 from isoft_crm.integrations.api import find_contact_by_phone_number
 
 from .twilio_handler import IncomingCall, Twilio, TwilioCallDetails
@@ -222,6 +223,6 @@ def get_datetime_from_timestamp(timestamp):
 
 	datetime_utc_tz_str = timestamp.strftime("%Y-%m-%d %H:%M:%S%z")
 	datetime_utc_tz = datetime.strptime(datetime_utc_tz_str, "%Y-%m-%d %H:%M:%S%z")
-	system_timezone = frappe.utils.get_system_timezone()
+	system_timezone = get_system_timezone()
 	converted_datetime = datetime_utc_tz.astimezone(ZoneInfo(system_timezone))
 	return frappe.utils.format_datetime(converted_datetime, "yyyy-MM-dd HH:mm:ss")
